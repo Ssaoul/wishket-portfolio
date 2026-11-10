@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · 온결 리빙 (제안용 데모)</title>
+<meta name="description" content="온결 리빙 관리자 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>관리자 처리 큐</h2><p>들어온 요청이 어디까지 처리됐는가</p></div><table class="tbl"><thead><tr><th>접수번호</th><th>신청자</th><th>요청</th><th>상태</th></tr></thead><tbody><tr><td>OG-2611-0031</td><td>Emma L. (캐나다)</td><td>백자 라인 플레이트 4P 세트 1건 · USD 결제</td><td><span class="chip">출고 완료</span></td></tr><tr><td>OG-2611-0032</td><td>Sato K. (일본)</td><td>분청 머그 2P 2건 · JPY 표시</td><td><span class="chip">포장 중</span></td></tr><tr><td>OG-2611-0033</td><td>Lucas M. (독일)</td><td>해외 카드 결제 시 3D 인증 실패</td><td><span class="chip">결제 실패 · 재결제 안내 발송</span></td></tr><tr><td>OG-2611-0034</td><td>Nur A. (말레이시아)</td><td>소이 캔들 포함 주문 · 가연물 배송 제한 국가</td><td><span class="chip">배송 불가 · 부분 환불 대기</span></td></tr><tr><td>OG-2611-0035</td><td>Olivia R. (미국)</td><td>차 도구 선물 세트 · 상품 신고가 확인 요청</td><td><span class="chip">통관 서류 보완 필요</span></td></tr><tr><td>OG-2611-0036</td><td>김서윤 (국내)</td><td>리넨 티매트 세트 · 국내 카드 결제</td><td><span class="chip">배송 중</span></td></tr><tr><td>OG-2611-0037</td><td>Chen W. (싱가포르)</td><td>영문 주소 우편번호 누락</td><td><span class="chip">주소 확인 요청</span></td></tr></tbody></table><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("admin"); DEMO.footer();</script>
+<script>
+(function(){
+  var D=DEMO.D;
+  var DB={ item:D.items.map(function(x){return Object.assign({},x);}), case:D.cases.map(function(x){return {id:x.id,name:x.title,cat:x.type,desc:x.desc,img:x.img,pub:1};}) };
+  var CATS={ item:D.cats.slice(), case:D.caseCats.slice() };
+  var tab='item', editing=null, seq=100;
+  var tbody=document.getElementById('tbody'), thead=document.getElementById('thead'), modal=document.getElementById('modal');
+  function render(){
+    var rows=DB[tab];
+    document.getElementById('paneTitle').textContent = tab==='item'? D.labels.catalog+' 관리' : D.labels.gallery+' 관리';
+    document.getElementById('cnt').textContent = rows.length+'건';
+    thead.innerHTML='<tr><th>이미지</th><th>이름</th><th>분류</th><th>공개</th><th style="text-align:right">관리</th></tr>';
+    tbody.innerHTML=rows.map(function(r){
+      return '<tr><td><img class="thumb-sm" src="'+r.img+'" alt=""></td>'
+      +'<td><b>'+DEMO.esc(r.name)+'</b><br><span style="font-size:12px;color:var(--ink-3)">'+DEMO.esc(String(r.desc||'').slice(0,30))+'</span></td>'
+      +'<td>'+DEMO.esc(r.cat)+'</td>'
+      +'<td><span class="pill '+(r.pub?'on':'off')+'" data-toggle="'+r.id+'" style="cursor:pointer">'+(r.pub?'공개':'비공개')+'</span></td>'
+      +'<td style="text-align:right;white-space:nowrap"><button class="ibtn" data-edit="'+r.id+'">수정</button> <button class="ibtn danger" data-del="'+r.id+'">삭제</button></td></tr>';
+    }).join('');
+  }
+  document.querySelectorAll('.admin-side a[data-tab]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault();
+      document.querySelectorAll('.admin-side a[data-tab]').forEach(function(x){x.classList.remove('on');});
+      a.classList.add('on'); tab=a.dataset.tab; render();
+    });
+  });
+  tbody.addEventListener('click', function(e){
+    var ed=e.target.closest('[data-edit]'), dl=e.target.closest('[data-del]'), tg=e.target.closest('[data-toggle]');
+    if(ed){ openModal(DB[tab].filter(function(r){return r.id===ed.dataset.edit;})[0]); }
+    if(dl){ DB[tab]=DB[tab].filter(function(r){return r.id!==dl.dataset.del;}); render(); DEMO.toast('삭제되었습니다'); }
+    if(tg){ var r=DB[tab].filter(function(x){return x.id===tg.dataset.toggle;})[0]; r.pub=r.pub?0:1; render(); DEMO.toast(r.pub?'공개로 전환':'비공개로 전환'); }
+  });
+  function fillCats(){
+    document.getElementById('m-cat').innerHTML=CATS[tab].map(function(c){return '<option>'+DEMO.esc(c)+'</option>';}).join('');
+  }
+  function openModal(row){
+    editing=row||null; fillCats();
+    document.getElementById('mTitle').textContent=row?'수정':'새로 등록';
+    document.getElementById('m-name').value=row?row.name:'';
+    document.getElementById('m-cat').value=row?row.cat:CATS[tab][0];
+    document.getElementById('m-desc').value=row?row.desc:'';
+    document.getElementById('m-pub').value=row?String(row.pub):'1';
+    modal.classList.add('on');
+  }
+  document.getElementById('addBtn').onclick=function(){ openModal(null); };
+  document.getElementById('mCancel').onclick=function(){ modal.classList.remove('on'); };
+  document.getElementById('mSave').onclick=function(){
+    var name=document.getElementById('m-name').value.trim();
+    if(!name){ DEMO.toast('이름을 입력하세요'); return; }
+    var d={ name:name, cat:document.getElementById('m-cat').value, desc:document.getElementById('m-desc').value.trim(), pub:+document.getElementById('m-pub').value };
+    if(editing){ Object.assign(editing,d); DEMO.toast('수정되었습니다'); }
+    else {
+      var pool=DB[tab].length?DB[tab]:[{img:'assets/img/item-0.svg'}];
+      DB[tab].unshift(Object.assign({ id:tab.toUpperCase()+(++seq), img:pool[0].img }, d));
+      DEMO.toast('등록되었습니다');
+    }
+    modal.classList.remove('on'); render();
+  };
+  modal.addEventListener('click', function(e){ if(e.target.id==='modal') modal.classList.remove('on'); });
+  render();
+})();
+</script>
+</body>
+</html>
