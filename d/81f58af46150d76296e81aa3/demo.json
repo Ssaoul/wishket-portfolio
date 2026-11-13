@@ -1,0 +1,38 @@
+{
+  "title": "아임웹 해외 판매용 자사몰 시안 — 통화·언어 전환, 국가별 배송비, 국내·해외 PG 결제 흐름, 운영자 주문·상품·점검 화면",
+  "roles": ["해외 고객", "운영자"],
+  "routes": [
+    { "hash": "#/shop?role=customer&lang=en&cur=USD", "name": "쇼핑몰 메인", "role": "해외 고객" },
+    { "hash": "#/shop/list?role=customer", "name": "상품 목록 (카테고리·정렬)", "role": "해외 고객" },
+    { "hash": "#/shop/p/P105?role=customer", "name": "상품 상세 (대표·디테일·크기 안내 갤러리, 연관상품 4개)", "role": "해외 고객" },
+    { "hash": "#/shop/checkout?role=customer&lang=ja&cur=JPY&country=JP", "name": "결제 — 日本語·JPY 전환 상태 (해외 PG)", "role": "해외 고객" },
+    { "hash": "#/shop/checkout?role=customer&lang=en&cur=USD&country=KR", "name": "결제 — 배송국 대한민국 (국내 PG·원화 전환)", "role": "해외 고객" },
+    { "hash": "#/shop/track?no=HA-24027&role=customer", "name": "주문 조회", "role": "해외 고객" },
+    { "hash": "#/admin?role=admin", "name": "운영자 대시보드", "role": "운영자" },
+    { "hash": "#/admin/orders?role=admin", "name": "주문 관리", "role": "운영자" },
+    { "hash": "#/admin/orders/HA-24031?role=admin", "name": "주문 상세 · 배송 처리", "role": "운영자" },
+    { "hash": "#/admin/pages?role=admin", "name": "자사몰 화면 구성표", "role": "운영자" },
+    { "hash": "#/admin/qa?role=admin", "name": "오픈 전 기능 점검표", "role": "운영자" },
+    { "hash": "#/admin/settings?role=admin", "name": "결제·배송·환율 설정", "role": "운영자" },
+    { "hash": "#/admin/products?role=admin", "name": "상품 관리", "role": "운영자" },
+    { "hash": "#/shop/cart?role=customer", "name": "장바구니", "role": "해외 고객" },
+    { "hash": "#/admin/products/P101?role=admin", "name": "상품 수정 (통화별 가격 미리보기)", "role": "운영자" }
+  ],
+  "scenario": [
+    "쇼핑몰에서 통화를 JPY, 언어를 日本語로 바꿔 가격·문구가 함께 바뀌는지 본다",
+    "상품을 장바구니에 담고 결제로 이동해 배송 국가를 바꾸면 배송비와 결제수단(해외/국내 PG)이 달라진다",
+    "Pay → 테스트 결제창에서 승인하면 주문번호가 발급된다 (실패 테스트 시 장바구니 유지)",
+    "운영자로 보기 → 주문 관리에서 새 주문을 열어 송장번호를 넣고 발송완료로 바꾼다",
+    "쇼핑몰 주문 조회에서 진행 단계와 송장번호가 반영된 것을 확인한다"
+  ],
+  "requirements": [
+    { "req": "해외 고객을 주 대상으로 하는 자사몰을 추가로 구축", "hash": "#/shop" },
+    { "req": "자사몰 페이지 기획과 화면 구성", "hash": "#/admin/pages" },
+    { "req": "UI 디자인", "hash": "#/shop/p/P105" },
+    { "req": "국내·해외 PG 연동", "hash": "#/shop/checkout" },
+    { "req": "기능 점검", "hash": "#/admin/qa" },
+    { "req": "해외 고객이 직접 이용하는 고객용 서비스", "hash": "#/shop/track" },
+    { "req": "기존 아임웹 사이트를 확장하는 작업", "hash": "#/admin/settings" }
+  ],
+  "assets_note": "첫 화면(시안 안내)은 랜딩 캡처(pc-00)가 잡으므로 routes 에서 '#/' 를 뺐다(pc-00·pc-01 중복 해소). 미해결: 상품 실사 사진. 2026-11-13 실행에서도 Magnific 권한 거부(account_defaults_get·simulate_cost). 대신 상품마다 형태를 달리해(14종·13형태) 반복을 줄이고 상세에 디테일·크기 안내 컷을 붙였다. 이전 실행에서도 Magnific 도구 권한이 승인되지 않아(account_defaults_get·simulate_cost 거부) 생성·업스케일을 못 했다. 사진 슬롯은 준비됨 — img/<상품ID>.jpg·img/hero.jpg(폭 800~900px, 150~250KB)를 넣고 data.js 의 window.PHOTOS 에 등록하면 전 화면이 사진으로 바뀐다. 그 전까지 SVG 시안이 표시되며, 포폴 등록 전 반드시 교체해야 한다. 카드마다 반복되던 흰 원 장식은 제거함."
+}
