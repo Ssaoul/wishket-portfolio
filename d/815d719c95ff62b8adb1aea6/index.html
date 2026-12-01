@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중고차 검수 리포트 — 제안용 시안</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-in">
+    <a href="#/" class="brand" id="homeLink"><svg viewBox="0 0 24 24" class="ic"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span>검수리포트<small>제안용 시안 · 모든 데이터는 가상입니다</small></span></a>
+    <nav class="roles" id="roleTabs" aria-label="역할 전환"></nav>
+    <button class="btn sm reset" id="resetBtn" title="처음 상태로 되돌리기"><svg viewBox="0 0 24 24" class="ic"><path d="M4 4v6h6M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></svg><span>데모 초기화</span></button>
+  </div>
+  <nav class="subnav" id="subNav" aria-label="메뉴"></nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="toasts" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
