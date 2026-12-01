@@ -1,0 +1,36 @@
+{
+  "title": "한잔지도 — 개인 카페 사진 지도 커뮤니티 웹 (제안용 시안)",
+  "roles": ["이용자", "운영자"],
+  "routes": [
+    { "hash": "#/home?role=user", "name": "안내 · 시연 가이드 · 요구사항 대응표", "role": "이용자" },
+    { "hash": "#/map?role=user", "name": "카페 지도 (전국)", "role": "이용자" },
+    { "hash": "#/map?role=user&cafe=c1", "name": "카페 지도 — 카페 선택 카드", "role": "이용자" },
+    { "hash": "#/cafe/c1?role=user", "name": "카페 상세", "role": "이용자" },
+    { "hash": "#/upload?role=user&cafe=c3", "name": "사진 올리기", "role": "이용자" },
+    { "hash": "#/me?role=user", "name": "나의 지도 (방문 도장)", "role": "이용자" },
+    { "hash": "#/user/u3?role=user", "name": "다른 사용자의 지도", "role": "이용자" },
+    { "hash": "#/feed?role=user", "name": "사진 피드 (좋아요·댓글)", "role": "이용자" },
+    { "hash": "#/photo/p1?role=user", "name": "사진 상세 · 댓글", "role": "이용자" },
+    { "hash": "#/admin/cafes?role=admin", "name": "운영자 — 카페 데이터", "role": "운영자" },
+    { "hash": "#/admin/requests?role=admin", "name": "운영자 — 제보 승인", "role": "운영자" },
+    { "hash": "#/admin/reports?role=admin", "name": "운영자 — 신고 처리", "role": "운영자" },
+    { "hash": "#/admin/roadmap?role=admin", "name": "운영자 — 확장 구조 (입점·미리 주문·앱)", "role": "운영자" }
+  ],
+  "scenario": [
+    "카페 지도에서 '서울'을 누르고 숫자 묶음 → 핀을 눌러 카페 카드를 연다",
+    "'여기에 사진 남기기' → 예시 사진을 고르고 한 줄 기록을 써서 '지도에 남기기'",
+    "'나의 지도'에서 방금 남긴 카페에 번호 도장이 찍힌 것을 확인한다",
+    "사진 피드에서 다른 사람 사진에 하트를 누르고, 사진 상세에서 댓글을 남긴다",
+    "상단 '운영자로 보기' → 제보 승인에서 '연희 작은부엌'을 승인하면 이용자 지도에 나타난다"
+  ],
+  "requirements": [
+    { "req": "전국 카페의 위치와 주소를 기본 데이터로 넣어 지도에 표시합니다.", "hash": "#/map?role=user" },
+    { "req": "사용자가 카페에서 찍은 사진을 올려 지도 위 카페에 남깁니다.", "hash": "#/upload?role=user" },
+    { "req": "사용자마다 자신이 사진을 남긴 카페를 나만의 지도처럼 모아 봅니다.", "hash": "#/me?role=user" },
+    { "req": "사용자 간 사진 좋아요와 댓글 기능을 제공합니다.", "hash": "#/feed?role=user" },
+    { "req": "휴대폰에서도 사용할 수 있는 웹 기반으로 만듭니다.", "hash": "#/map?role=user" },
+    { "req": "서비스는 프랜차이즈가 아닌 개인 카페를 중심으로 합니다.", "hash": "#/admin/cafes?role=admin" },
+    { "req": "나중에 카페 입점·미리 주문과 앱 출시로 넓힐 때를 고려한 구조", "hash": "#/admin/roadmap?role=admin" },
+    { "req": "결제 기능은 이번 범위에서 제외합니다.", "hash": "#/cafe/c1?role=user" }
+  ]
+}
