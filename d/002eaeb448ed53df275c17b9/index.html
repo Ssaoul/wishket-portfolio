@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>함께 읽기 — 대관 신청 · 공동 리뷰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="13" height="17"/><path d="M8 8h6M8 12h6M8 16h3"/><path d="M17 7h3v14H8v-1"/></svg>
+        <span>함께 읽기<small>대관 신청 · 공동 리뷰</small></span>
+      </a>
+      <span class="demo-note">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <button class="btn btn-ghost btn-sm" data-act="reset" title="모든 데이터를 처음 상태로 되돌립니다">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        데모 초기화
+      </button>
+    </div>
+    <nav class="roles" aria-label="역할 전환">
+      <a href="#/" data-role-tab="home">시연 안내</a>
+      <a href="#/apply?role=applicant" data-role-tab="applicant">신청자<span class="sfx">로 보기</span></a>
+      <a href="#/reviewer?role=reviewer" data-role-tab="reviewer">리뷰어<span class="sfx">로 보기</span></a>
+      <a href="#/admin?role=admin" data-role-tab="admin">운영진<span class="sfx">로 보기</span></a>
+    </nav>
+    <nav class="subnav" id="subnav" aria-label="화면 메뉴"></nav>
+  </header>
+
+  <main id="view" class="container" tabindex="-1"></main>
+
+  <button id="hlFab" class="hl-fab" hidden data-act="startHl">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16"/><path d="M14 4l6 6-9 9H5v-6z"/></svg>
+    하이라이트 + 댓글
+  </button>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script>
+    /* 스크립트 오류가 나면 빈 화면 대신 오류를 화면에 띄운다 — QA 캡처가 '성공'으로 지나가지 않게 */
+    window.__errors = [];
+    window.addEventListener('error', function (e) {
+      window.__errors.push(String(e.message || e));
+      document.body.setAttribute('data-error', '1');
+      var v = document.getElementById('view');
+      if (v && !document.body.hasAttribute('data-ready')) {
+        var box = document.createElement('div');
+        box.className = 'notice warn';
+        box.textContent = '화면을 그리는 중 오류가 났습니다: ' + (e.message || e);
+        v.innerHTML = ''; v.appendChild(box);
+      }
+    });
+  </script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

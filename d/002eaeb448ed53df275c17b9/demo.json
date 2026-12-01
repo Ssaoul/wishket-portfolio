@@ -1,0 +1,49 @@
+{
+  "title": "함께 읽기 — 문화예술 공간 대관 신청 · 공동 리뷰 플랫폼 (1차 MVP 시안)",
+  "roles": ["신청자", "리뷰어", "운영진"],
+  "routes": [
+    { "hash": "#/", "name": "시연 안내 · 요구사항 대응표", "role": "공통" },
+    { "hash": "#/apply?role=applicant", "name": "대관 신청서 작성 (한/영, PDF 업로드)", "role": "신청자" },
+    { "hash": "#/apply/done/R27A-001?role=applicant", "name": "접수번호 · 접수 확인 메일", "role": "신청자" },
+    { "hash": "#/reviewer?role=reviewer", "name": "신청서 목록 (미검토/검토 완료, 필터·정렬)", "role": "리뷰어" },
+    { "hash": "#/reviewer/app/a01?role=reviewer", "name": "PDF 공동 리뷰 — 하이라이트 · 공동 댓글", "role": "리뷰어" },
+    { "hash": "#/reviewer/app/a04?role=reviewer&tab=score", "name": "10점 점수 입력 (본인 점수만)", "role": "리뷰어" },
+    { "hash": "#/admin/apps?role=admin", "name": "점수 집계 (평균·합계·분포·편차, CSV)", "role": "운영진" },
+    { "hash": "#/admin/app/a03?role=admin", "name": "신청서 관리 — 연락처 · 결정 · 결과 메일", "role": "운영진" },
+    { "hash": "#/admin/mail?role=admin", "name": "결과 메일 템플릿 · 발송함", "role": "운영진" },
+    { "hash": "#/admin/security?role=admin&run=1", "name": "열람 권한(RLS) · 권한 검증 테스트 결과", "role": "운영진" },
+    { "hash": "#/admin/round?role=admin", "name": "라운드 관리 (기간 · 열기/닫기 · 종료)", "role": "운영진" },
+    { "hash": "#/admin/accounts?role=admin", "name": "운영진 초대 · 리뷰어 초대 코드 · 계정 활성화", "role": "운영진" },
+    { "hash": "#/admin/privacy?role=admin", "name": "개인정보 자동 파기 · 예고 메일", "role": "운영진" },
+    { "hash": "#/admin?role=admin", "name": "운영진 대시보드", "role": "운영진" },
+    { "hash": "#/admin/review/a01?role=admin", "name": "운영진의 리뷰 기록 열람", "role": "운영진" },
+    { "hash": "#/apply/edit/tk-a01?role=applicant", "name": "메일 링크로 신청서 수정", "role": "신청자" },
+    { "hash": "#/reviewer/join?role=reviewer", "name": "초대 코드로 리뷰어 가입", "role": "리뷰어" },
+    { "hash": "#/admin/timeline?role=admin", "name": "1순위 일정 겹침 타임라인 (2차 미리보기)", "role": "운영진" }
+  ],
+  "scenario": [
+    "신청자로 보기 → '샘플로 채우기' → '시연용 PDF 첨부' → 제출하면 접수번호와 확인 메일(수정 링크 포함)이 나온다",
+    "리뷰어로 보기 → 「소리의 지층」을 열고 문장을 드래그 → '하이라이트 + 댓글'로 남기고, 다른 리뷰어 댓글에 답글을 단다",
+    "'내 점수' 탭에서 10점 점수를 저장 → 상단 '보는 사람'을 바꾸면 그 점수가 보이지 않는다",
+    "운영진으로 보기 → 신청서·점수 집계에서 평균·편차 확인 → 신청서를 열어 '선정'과 확정 일정 입력 → 결과 메일 미리보기 후 발송",
+    "열람 권한 화면에서 '테스트 실행' → 리뷰어가 연락처·다른 사람 점수에 접근할 수 없음을 8개 항목으로 확인"
+  ],
+  "requirements": [
+    { "req": "대관 신청서 작성: 동의 항목, 신청자 정보, 대관 유형(1일/5일/5주) 및 1~3순위 날짜 선택, 프로젝트 정보, 개인정보 동의", "hash": "#/apply?role=applicant" },
+    { "req": "파일 업로드: 신청서 PDF 1개 업로드 (20MB 이하)", "hash": "#/apply?role=applicant" },
+    { "req": "접수 처리: 접수번호 발급 및 접수 확인 메일 발송", "hash": "#/apply/done/R27A-001?role=applicant" },
+    { "req": "신청서 수정: 마감 전까지 이메일 링크를 통한 수정", "hash": "#/apply/edit/tk-a01?role=applicant" },
+    { "req": "가입: 1인 1회용 초대 코드 기반 가입, 라운드별 활성/비활성", "hash": "#/reviewer/join?role=reviewer" },
+    { "req": "신청서 목록: 미검토/검토 완료 구분, 필터·정렬", "hash": "#/reviewer?role=reviewer" },
+    { "req": "PDF 리뷰: PDF 뷰어 내 글자 하이라이트 및 하이라이트에 연결되는 공동 댓글·답글", "hash": "#/reviewer/app/a01?role=reviewer" },
+    { "req": "점수 입력: 신청서별 10점 점수 입력, 본인 점수만 조회", "hash": "#/reviewer/app/a04?role=reviewer&tab=score" },
+    { "req": "점수 집계: 신청서별 평균·합계·분포·편차 조회 및 CSV 내보내기", "hash": "#/admin/apps?role=admin" },
+    { "req": "신청서 관리: 연락처 열람, 결정 상태·확정 일정 입력, 신청자 전달 코멘트 작성", "hash": "#/admin/app/a03?role=admin" },
+    { "req": "결과 메일 발송: 플랫폼 내 직접 발송(단체 도메인 메일 주소), 결정별 템플릿(선정/일정 조율/미선정, 한/영) 및 변수 치환", "hash": "#/admin/mail?role=admin" },
+    { "req": "라운드 관리: 기간 설정, 신청 폼·리뷰 열기/닫기, 라운드 종료", "hash": "#/admin/round?role=admin" },
+    { "req": "계정 관리: 운영진 초대, 리뷰어 초대 코드 발급·폐기, 계정 활성화", "hash": "#/admin/accounts?role=admin" },
+    { "req": "열람 권한 제어: 연락처·점수 열람 제한을 서버/DB 권한(Row Level Security 등)으로 구현", "hash": "#/admin/security?role=admin" },
+    { "req": "개인정보 자동 파기: 라운드 종료 6개월 후 신청자 개인정보·PDF·리뷰 기록 자동 삭제, 파기 7일 전 예고 메일", "hash": "#/admin/privacy?role=admin" },
+    { "req": "일정 겹침 타임라인: 1순위 일정 겹침 표시 (2차)", "hash": "#/admin/timeline?role=admin" }
+  ]
+}
