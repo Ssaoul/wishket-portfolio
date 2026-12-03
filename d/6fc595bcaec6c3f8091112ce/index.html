@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAEUM 공식 웹사이트 리뉴얼 시안</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-logo" href="#/">리뉴얼 시안</a>
+    <nav class="roles" id="roles" aria-label="보기 전환">
+      <a data-role="guide" href="#/"><span class="l-full">시연 안내</span><span class="l-short">안내</span></a>
+      <a data-role="customer" href="#/site/home"><span class="l-full">해외 고객으로 보기</span><span class="l-short">고객 화면</span></a>
+      <a data-role="admin" href="#/admin/dashboard"><span class="l-full">브랜드 담당자로 보기</span><span class="l-short">담당자</span></a>
+      <a data-role="proposal" href="#/proposal">작업 방식 제안</a>
+    </nav>
+    <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">데모 초기화</button>
+  </div>
+  <div class="tb-note">제안용 시안 · 모든 데이터는 가상입니다</div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "title": "화장품 브랜드 공식 웹사이트 리뉴얼 시안 — HAEUM(가상 브랜드)",
+  "roles": ["해외 고객", "브랜드 담당자", "작업 방식 제안"],
+  "routes": [
+    { "hash": "#/proposal?role=proposal", "name": "작업 방식 제안(소스 검토 체크리스트·3가지 방식 비교·50만 원 범위 계산기·결제 처리·비용 줄이는 방법)", "role": "작업 방식 제안" },
+    { "hash": "#/site/home?role=customer&lang=en", "name": "리뉴얼 메인", "role": "해외 고객" },
+    { "hash": "#/site/shop?role=customer&lang=en", "name": "제품 목록(분류·피부타입 필터)", "role": "해외 고객" },
+    { "hash": "#/site/product/p01?role=customer&lang=en", "name": "개선된 상품 상세", "role": "해외 고객" },
+    { "hash": "#/site/product/p03?role=customer&lang=ko", "name": "상품 상세(한글 전환)", "role": "해외 고객" },
+    { "hash": "#/site/stores?role=customer&lang=en", "name": "지역별 구매처", "role": "해외 고객" },
+    { "hash": "#/site/about?role=customer&lang=en", "name": "브랜드 이야기", "role": "해외 고객" },
+    { "hash": "#/site/contact?role=customer&lang=en", "name": "문의하기", "role": "해외 고객" },
+    { "hash": "#/admin/dashboard?role=admin", "name": "한눈에 보기", "role": "브랜드 담당자" },
+    { "hash": "#/admin/products?role=admin", "name": "상품 관리", "role": "브랜드 담당자" },
+    { "hash": "#/admin/content?role=admin", "name": "사이트 문구 관리", "role": "브랜드 담당자" },
+    { "hash": "#/admin/requests?role=admin", "name": "수정 요청 보드", "role": "브랜드 담당자" },
+    { "hash": "#/admin/inquiries?role=admin", "name": "고객 문의", "role": "브랜드 담당자" }
+  ],
+  "scenario": [
+    "시연 안내에서 '해외 고객으로 보기'를 눌러 리뉴얼된 메인을 본다",
+    "라이스 블룸 토너를 눌러 개선된 상세 페이지(갤러리·핵심 효과·성분·사용법·리뷰)를 보고 '구매처 보기'를 누른다",
+    "브랜드 담당자로 바꿔 '사이트 문구 관리'에서 상단 공지를 고쳐 저장 → 메인에 반영되는지 확인한다",
+    "'상품 관리'에서 슬리핑 마스크를 공개로 바꾸고 제품 목록에 나타나는지 확인한다",
+    "'한눈에 보기' 아래 휴대폰 미리보기에서 대표님이 휴대폰으로 문구를 고치는 화면(390px)을 확인한다",
+    "'작업 방식 제안'에서 소스 검토 항목을 체크해 권장안(기존 수정/아임웹)이 바뀌는 것과, 작업 시간 기준 50만 원 범위 계산기(예산 대비 여유)를 확인한다"
+  ],
+  "requirements": [
+    { "req": "기존 사이트 소스 검토 및 작업 방식 제안", "hash": "#/proposal?sec=review" },
+    { "req": "기존 사이트 수정과 아임웹·카페24 새 제작 중 권장하는 방식과 이유", "hash": "#/proposal?sec=compare" },
+    { "req": "공식 웹사이트 디자인 리뉴얼", "hash": "#/site/home" },
+    { "req": "상세 페이지 개선", "hash": "#/site/product/p01" },
+    { "req": "전달받은 내용으로 사이트 내용 업데이트", "hash": "#/admin/requests" },
+    { "req": "50만 원 예산 안에서 수행할 수 있는 작업 범위와 완료 기준", "hash": "#/proposal?sec=scope" },
+    { "req": "결제 기능을 어떻게 둘지에 대한 의견", "hash": "#/proposal?sec=payment" },
+    { "req": "판매는 해외 현지 판매 사이트에 입점해 진행할 예정이며, 공식 웹사이트는 브랜드 소개용입니다", "hash": "#/site/stores" },
+    { "req": "자체 개발 방식이라 다른 작업자가 이어 받아 수정하기가 쉽지 않습니다", "hash": "#/admin/content" },
+    { "req": "자체 개발 사이트를 이어 받아 작업할 때 기존 사이트를 최대한 살리면서 비용을 줄이는 방법", "hash": "#/proposal?sec=save" }
+  ]
+}
