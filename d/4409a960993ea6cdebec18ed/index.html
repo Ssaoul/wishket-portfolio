@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한빛구 일자리재단 · 홈페이지 리뉴얼 시안</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f5c63'/%3E%3Cpath d='M10 33c6-12 12-15 18-12s9 0 11-6' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='36' cy='14' r='4' fill='%23e0a45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demobar" role="region" aria-label="시연 도구">
+  <span class="demobar__note">제안용 시안 · 모든 데이터는 가상입니다</span>
+  <nav class="roletabs" aria-label="역할 전환">
+    <a class="roletab" data-role="resident" href="#/home">주민으로 보기</a>
+    <a class="roletab" data-role="admin" href="#/admin">직원(관리자)으로 보기</a>
+  </nav>
+  <button class="btn btn--ghost btn--xs" data-act="reset" type="button">데모 초기화</button>
+</div>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
