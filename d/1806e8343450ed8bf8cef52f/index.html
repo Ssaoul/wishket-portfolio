@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1일 소스코드 진단 워크스페이스 — 아동 영어 말하기 학습 웹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#/home">
+        <span class="brand-mark"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <span class="brand-t">1일 소스 진단<small>아동 영어 말하기 학습 웹</small></span>
+      </a>
+      <span class="disclaimer">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <span class="spacer"></span>
+      <div class="roles" id="roles" role="tablist" aria-label="역할 전환">
+        <button data-role="partner"><span class="lg">진단 </span>담당자<span class="lg">로 보기</span></button>
+        <button data-role="owner">대표님<span class="lg">으로 보기</span></button>
+      </div>
+      <button class="btn sm reset" id="resetBtn" title="데모 초기화 — 처음 상태로 되돌립니다" aria-label="데모 초기화">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="lbl">데모 초기화</span>
+      </button>
+    </div>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="nav" id="nav"></nav>
+      <button class="nav-more" id="navMore" type="button" aria-label="다른 메뉴 더 보기"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div class="toast" id="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

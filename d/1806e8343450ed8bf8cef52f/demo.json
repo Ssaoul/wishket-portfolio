@@ -1,0 +1,40 @@
+{
+  "title": "1일 소스코드 진단 워크스페이스 — 아동 영어 말하기 학습 웹",
+  "roles": ["진단 담당자", "대표"],
+  "routes": [
+    { "hash": "#/home?role=partner", "name": "홈 · 시연 가이드 · 요구사항 대응표", "role": "진단 담당자" },
+    { "hash": "#/experience?role=partner", "name": "경험 · 근거 (AI 코드 진단 · 음성 인식·채점)", "role": "진단 담당자" },
+    { "hash": "#/plan?role=partner", "name": "1일 진행표 · 결과 전달 형태", "role": "진단 담당자" },
+    { "hash": "#/findings?role=partner", "name": "구조·품질 진단 (발견사항)", "role": "진단 담당자" },
+    { "hash": "#/findings?role=owner", "name": "구조·품질 진단 (대표 확인)", "role": "대표" },
+    { "hash": "#/os?role=partner", "name": "기기·OS별 동작 점검표", "role": "진단 담당자" },
+    { "hash": "#/voice?role=partner", "name": "외부 AI 음성 서비스 비교 · 채점 실습", "role": "진단 담당자" },
+    { "hash": "#/decision?role=partner", "name": "이어서 vs 새로 판단 매트릭스", "role": "진단 담당자" },
+    { "hash": "#/paid?role=partner", "name": "유료 서비스 전환 준비", "role": "진단 담당자" },
+    { "hash": "#/roadmap?role=owner", "name": "이후 개발 진행 가이드", "role": "대표" },
+    { "hash": "#/nda?role=partner", "name": "보안(NDA) 대응", "role": "진단 담당자" },
+    { "hash": "#/report?role=owner", "name": "최종 리포트 · 대표 질문", "role": "대표" },
+    { "hash": "#/report?role=partner", "name": "최종 리포트 · 질문 답변", "role": "진단 담당자" }
+  ],
+  "scenario": [
+    "구조·품질 진단에서 발견사항을 수정해 상태를 '확정'으로 바꾸면 홈과 리포트 숫자가 바뀐다",
+    "기기·OS 점검표의 칸을 눌러 정상→불안정→안 됨으로 바꾸고 저장된다",
+    "판단 매트릭스의 점수 막대를 움직이면 옆 점수와 계산식, 결론(이어서/핵심만 다시/새로)이 즉시 재계산된다",
+    "진행 가이드에서 단계별 기간·대략 금액과 1~4단계 합계(약 9~13주)를 확인한다",
+    "음성 AI · 채점에서 '축약형으로 말함'을 고르고 지금 방식/개선 방식 점수를 비교해 기록한다",
+    "대표님으로 보기로 전환해 리포트에 질문을 남기고, 담당자로 돌아와 답변을 저장한다"
+  ],
+  "requirements": [
+    { "req": "소스코드 구조·품질 진단 및 재개발 여부 판단 근거 제시", "hash": "#/findings" },
+    { "req": "이어서 개발할지, 새로 개발할지 판단 근거를 제시합니다", "hash": "#/decision" },
+    { "req": "운영 안정성·OS별 동작 가능성 점검", "hash": "#/os" },
+    { "req": "유료 서비스 전환 보완점 안내", "hash": "#/paid" },
+    { "req": "외부 AI 음성 서비스 연계 가능성 의견", "hash": "#/voice" },
+    { "req": "이후 개발 진행 방향 가이드", "hash": "#/roadmap" },
+    { "req": "AI 도구로 작성된 코드를 진단하거나 이어받아 개발한 경험", "hash": "#/experience" },
+    { "req": "음성 인식·채점 기능이 있는 서비스를 개발한 경험", "hash": "#/experience" },
+    { "req": "1일 진단의 진행 방식과 결과 전달 형태", "hash": "#/plan" },
+    { "req": "소스코드와 디자인 보안(NDA)에 대응하는 방법", "hash": "#/nda" },
+    { "req": "결과물: 소스코드 진단 결과와 향후 진행 가이드", "hash": "#/report" }
+  ]
+}
