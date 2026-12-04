@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실행 계획 · 클리어빌 (제안용 데모)</title>
+<meta name="description" content="클리어빌 실행 계획 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>실행 계획</h2><p>되돌릴 수 없는 작업은 따로 표시한다</p></div><table class="tbl"><thead><tr><th>단계</th><th>기간</th><th>작업</th><th>산출물</th></tr></thead><tbody><tr><td>1. 계정·명세 확보</td><td>0.5일 (오전)</td><td>공유받은 로그인으로 결제 명세 3개월치 내려받기, 청구 항목 17개를 서비스별로 분류, 문의 DB 관리자 복구 절차 안내</td><td>청구 항목 원장(항목·금액·생성자·생성일)</td></tr><tr><td>2. 실사용 대조</td><td>0.5일 (오후)</td><td>항목별 트래픽·CPU·접속 로그·폼 전송 기록을 대조해 '실제로 쓰이는지' 판정, 도메인 명의·만료 확인</td><td>현황 점검 결과표 (사용 근거 첨부)</td></tr><tr><td>3. 판정·대안 비교</td><td>1일 이내 포함</td><td>서비스별 유지·해지·대체 판단과 근거 정리, 국내 호스팅·국내 폼 저장소 포함 대안별 예상 월 비용 비교</td><td>개선안 문서 (비개발자용 요약 1장 포함)</td></tr><tr><td>4. 해지·이전 순서 설계</td><td>1일 이내 포함</td><td>문의가 끊기지 않는 순서로 작업 정렬: 도메인 이전 → 백업 → 이중 기록 → 중지 관찰 → 해지</td><td>진행 순서표 + 단계별 확인 체크리스트</td></tr><tr><td>5. (선택) 실행 지원</td><td>점검 결과 후 협의</td><td>해지·이전·문의 저장 재구축을 이어서 진행할 경우 별도 범위로 견적</td><td>실행 범위 제안서</td></tr></tbody></table><p class="note">서버 삭제·문의 DB 해지·도메인 이전 실패는 되돌릴 수 없으므로, 해지 전 반드시 스냅샷과 문의 데이터 전체 내보내기를 법인 저장소에 보관합니다. 서버는 바로 삭제하지 않고 2주간 '중지' 상태로 두어 문의 유입에 이상이 생기면 즉시 재가동해 원복합니다. 문의 저장 방식 전환 기간에는 기존·신규 저장소에 이중 기록해 어느 한쪽이 실패해도 문의가 누락되지 않게 합니다.</p><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("plan"); DEMO.footer();</script>
+
+</body>
+</html>

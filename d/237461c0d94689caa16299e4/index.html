@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개요 · 클리어빌 (제안용 데모)</title>
+<meta name="description" content="클리어빌 개요 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="hero flow" style="background-image:url('assets/img/hero.svg')">
+<div class="hero-txt">
+<p class="eyebrow">Landing Infra Cost Audit · Keep / Cancel / Replace</p>
+<h1>매달 나가는 해외결제, 근거부터</h1>
+<p>만든 사람은 퇴사했고 남은 건 로그인 정보와 카드 명세서뿐입니다. 청구 항목 하나하나를 실제 트래픽·접속 기록과 맞대어 보고, 문의가 끊기지 않는 순서로 유지·해지·대체를 정합니다.</p>
+</div></section><section class="wrap"><div class="stats"><div class="stat"><div class="n">4곳</div><div class="l">점검 대상 (클라우드 서버·배포 플랫폼·문의 DB·도메인)</div></div><div class="stat"><div class="n">17개</div><div class="l">추적한 청구 항목</div></div><div class="stat"><div class="n">5구간</div><div class="l">문의 접수→저장→조회 데이터 흐름</div></div><div class="stat"><div class="n">3단계</div><div class="l">판정 기준 (유지·해지·대체)</div></div></div><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section><section class="wrap"><div class="sec-head"><h2>진단 요약</h2><p>고치기 전에 현재를 수치로 세운다</p></div><table class="tbl"><thead><tr><th>항목</th><th>심각도</th><th>근거</th></tr></thead><tbody><tr><td>클라우드 서버 인스턴스가 상시 가동 중이나 실사용 흔적 거의 없음</td><td><span class="chip">높음</span></td><td>청구 항목 INV-2611-03 · 월 ₩96,400 · 최근 30일 CPU 평균 1.8% · 외부 유입 요청 일 0~3건(헬스체크 추정)</td></tr><tr><td>연결되지 않은 고정 IP·오래된 스냅샷 과금</td><td><span class="chip">중간</span></td><td>미연결 고정 IP 2개 월 ₩9,800 · 스냅샷 6개(최신 2025.03) 누적 140GB 월 ₩7,600</td></tr><tr><td>도메인이 퇴사자 개인 계정 명의로 등록·만료 임박</td><td><span class="chip">높음</span></td><td>등록기관 계정 소유자 = 퇴사 개발자 개인 메일 · 만료일 2027.01.20 (D-47) · 자동갱신 카드 만료로 '결제 실패' 1회 기록</td></tr><tr><td>배포 플랫폼 유료 요금제가 현재 트래픽 대비 과다</td><td><span class="chip">중간</span></td><td>팀 요금제 2석 월 ₩55,200 · 11월 대역폭 사용 3.1GB(무료 한도 대비 약 3%) · 2석 중 1석은 퇴사자</td></tr><tr><td>문의 DB 접속 정보 미확보 — 저장 위치 불명</td><td><span class="chip">높음</span></td><td>랜딩 폼 전송 대상이 외부 스프레드시트 API로 확인 · 소유 워크스페이스 3석 월 ₩61,500 청구 · 관리자 계정 비밀번호 보유자 없음</td></tr></tbody></table></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("index"); DEMO.footer();</script>
+
+</body>
+</html>
