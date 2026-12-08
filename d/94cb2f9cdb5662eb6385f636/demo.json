@@ -1,0 +1,44 @@
+{
+  "title": "아임웹 기반 B2B 보안 소프트웨어 기업 공식 홈페이지 리뉴얼 시안",
+  "roles": ["방문자", "담당자(관리자)"],
+  "routes": [
+    { "hash": "#/", "name": "시연 안내 · 요구사항 대응표", "role": "공통" },
+    { "hash": "#/site?role=visitor", "name": "메인 화면", "role": "방문자" },
+    { "hash": "#/products?role=visitor", "name": "제품 목록", "role": "방문자" },
+    { "hash": "#/products/p1?role=visitor", "name": "제품 상세", "role": "방문자" },
+    { "hash": "#/cases?role=visitor", "name": "도입 사례 목록", "role": "방문자" },
+    { "hash": "#/cases/c1?role=visitor", "name": "도입 사례 상세", "role": "방문자" },
+    { "hash": "#/news/n2?role=visitor", "name": "소식 상세(보도자료)", "role": "방문자" },
+    { "hash": "#/admin?role=admin", "name": "담당자 대시보드", "role": "담당자(관리자)" },
+    { "hash": "#/admin/products?role=admin", "name": "제품 관리", "role": "담당자(관리자)" },
+    { "hash": "#/admin/products/new?role=admin", "name": "새 제품 등록(미리보기)", "role": "담당자(관리자)" },
+    { "hash": "#/admin/cases?role=admin", "name": "도입 사례 관리", "role": "담당자(관리자)" },
+    { "hash": "#/admin/inquiries?role=admin", "name": "문의 관리", "role": "담당자(관리자)" },
+    { "hash": "#/admin/home?role=admin", "name": "메인 화면 설정", "role": "담당자(관리자)" },
+    { "hash": "#/contact?role=visitor", "name": "도입 문의", "role": "방문자" },
+    { "hash": "#/company?role=visitor", "name": "회사 소개", "role": "방문자" },
+    { "hash": "#/news?role=visitor", "name": "소식·자료", "role": "방문자" },
+    { "hash": "#/news/n3?role=visitor", "name": "자료실 상세(PDF 내려받기)", "role": "방문자" },
+    { "hash": "#/admin/products/p1?role=admin", "name": "제품 편집(미리보기)", "role": "담당자(관리자)" },
+    { "hash": "#/admin/cases/c1?role=admin", "name": "사례 편집(미리보기)", "role": "담당자(관리자)" },
+    { "hash": "#/admin/news?role=admin", "name": "소식·자료 관리", "role": "담당자(관리자)" },
+    { "hash": "#/admin/news/n3?role=admin", "name": "소식·자료 글 편집", "role": "담당자(관리자)" }
+  ],
+  "scenario": [
+    "메인에서 제품 카드를 눌러 기능·사양·관련 도입 사례를 확인한다",
+    "도입 사례에서 업종(금융) 버튼으로 걸러 보고 사례 상세의 고민→해결→성과를 읽는다",
+    "도입 문의를 남기고 '담당자 화면에서 확인하기'로 문의 관리에 새 건이 들어온 것을 본다",
+    "담당자로 전환해 새 제품을 등록하고 '홈페이지에 공개'를 켠 뒤 방문자 제품 목록에서 확인한다",
+    "메인 화면 설정에서 큰 문구를 바꾸고 저장하면 메인 화면에 바로 반영된다"
+  ],
+  "requirements": [
+    { "req": "현재 아임웹으로 운영 중인 사이트 전체를 다시 기획·디자인하고 아임웹으로 구현합니다", "hash": "#/site?role=visitor" },
+    { "req": "핵심은 제품 소개", "hash": "#/products?role=visitor" },
+    { "req": "(핵심은) 사례 소개", "hash": "#/cases?role=visitor" },
+    { "req": "고객사가 직접 쉽게 업데이트할 수 있는 구조가 필요합니다", "hash": "#/admin/products?role=admin" },
+    { "req": "고객사가 직접 쉽게 업데이트 — 메인 문구·노출 항목", "hash": "#/admin/home?role=admin" },
+    { "req": "B2B 기업 공식 홈페이지 (도입 상담 유입)", "hash": "#/contact?role=visitor" },
+    { "req": "소프트웨어·보안 분야 B2B 기업", "hash": "#/company?role=visitor" },
+    { "req": "퍼블리싱ㆍ반응형", "hash": "#/site?role=visitor" }
+  ]
+}

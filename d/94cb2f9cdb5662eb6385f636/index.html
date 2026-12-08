@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B 보안 기업 홈페이지 리뉴얼 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demobar">
+    <div class="demobar__in">
+      <span class="demobar__note">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <nav class="roles" aria-label="역할 전환">
+        <a href="#/" data-role="guide">시연 안내</a>
+        <a href="#/site?role=visitor" data-role="visitor">방문자<span class="rl-x">로 보기</span></a>
+        <a href="#/admin?role=admin" data-role="admin">담당자<span class="rl-x">(관리자)로 보기</span></a>
+      </nav>
+      <button class="btn btn--ghost btn--xs demobar__reset" id="resetBtn" type="button" aria-label="데모 초기화" title="데모 초기화"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/></svg><span class="demobar__reset-t">데모 초기화</span></button>
+    </div>
+  </div>
+  <div id="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
