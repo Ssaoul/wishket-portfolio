@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실행 계획 · 한결원 웹케어 (제안용 데모)</title>
+<meta name="description" content="한결원 웹케어 실행 계획 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>실행 계획</h2><p>되돌릴 수 없는 작업은 따로 표시한다</p></div><table class="tbl"><thead><tr><th>단계</th><th>기간</th><th>작업</th><th>산출물</th></tr></thead><tbody><tr><td>1. 인수·현황 진단</td><td>1~2주차</td><td>소스·DB·서버 접근 정보 인수, 전체 백업 1회 확보, 런타임·쿼리·팝업 현황 점검</td><td>진단 보고서, 최초 전체 백업본</td></tr><tr><td>2. 백업 체계 구축</td><td>3~4주차</td><td>일일 자동 백업, 외부 저장소 복제, 스테이징 복원 리허설 1차</td><td>백업 현황 화면, 복원 리허설 기록</td></tr><tr><td>3. 요청 처리 체계</td><td>2개월차</td><td>요청번호 접수 화면, 팝업·배너 기간 관리 기능, 텍스트 수정 이력 기록</td><td>유지보수 요청 접수·팝업 관리 화면</td></tr><tr><td>4. 보안 보강</td><td>3~5개월차</td><td>상담신청·게시판부터 PreparedStatement로 전환, 의료광고 문구 정비</td><td>전환 파일 목록, 문구 수정 이력</td></tr><tr><td>5. 상시 운영</td><td>6~12개월차</td><td>정기 수정 반영, 월 1회 복원 리허설, 런타임 이관 검토</td><td>월간 점검 리포트 12회, 연말 종합 보고</td></tr></tbody></table><p class="note">DB 스키마 변경, 운영 데이터 삭제, Tomcat·JDK 교체는 한번 실행하면 되돌리기 어려운 작업이라 반드시 원장 승인을 받은 뒤 진료가 없는 시간대에 진행합니다. 작업 전에는 전체 DB 덤프와 현재 WAR·설정 파일을 따로 보관하고, 같은 작업을 스테이징 서버에서 먼저 실행해 결과를 확인합니다. 문제가 생기면 보관한 WAR와 덤프로 30분 안에 직전 상태로 복원하고, 원인을 요청번호 이력에 기록합니다.</p><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("plan"); DEMO.footer();</script>
+
+</body>
+</html>

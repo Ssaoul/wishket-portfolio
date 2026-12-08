@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발견 항목 · 한결원 웹케어 (제안용 데모)</title>
+<meta name="description" content="한결원 웹케어 발견 항목 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>발견 항목</h2><p>무엇이 병목인지와 그 근거</p></div><div class="field"><b>백업은 있으나 복원 검증 이력 없음 <span class="chip">높음</span></b><p>근거 — 최근 90일 덤프 파일 86건 중 4건이 0KB(디스크 용량 부족 시점). 복원 테스트 기록 0회</p><p>조치 — 매일 자정 mysqldump 자동 실행, 크기·체크섬 검증 후 외부 저장소로 복제. 매월 스테이징 서버에서 복원 리허설</p></div><div class="field"><b>JSP 내 문자열 결합 SQL <span class="chip">높음</span></b><p>근거 — 게시판·상담신청 JSP 14개 파일에서 request 파라미터를 SQL 문자열에 그대로 이어 붙임</p><p>조치 — PreparedStatement로 단계적 전환. 상담신청 폼부터 우선 적용</p></div><div class="field"><b>게시 기간이 끝난 팝업 노출 <span class="chip">중간</span></b><p>근거 — 메인 팝업 7개 중 3개가 종료일(예: 2026.10.31 추석 진료 안내)을 넘겨 계속 노출 중</p><p>조치 — 팝업 테이블에 시작·종료일 컬럼을 두고 조회 단계에서 자동으로 제외. 관리 화면에서 기간 지정</p></div><div class="field"><b>요청 처리 이력 부재 <span class="chip">중간</span></b><p>근거 — 수정 요청이 메신저·전화로 흩어져 있어 요청일과 반영일 대조 불가(최근 3개월 확인 가능 0건)</p><p>조치 — 요청번호(MR-YYMM-NNN) 기준으로 접수·작업·검수·반영 단계를 기록하고 월간 리포트로 집계</p></div><div class="field"><b>노후 런타임 <span class="chip">중간</span></b><p>근거 — Tomcat 7.0.x / JDK 7 환경. 공식 보안 업데이트 종료 버전</p><p>조치 — 스테이징에서 Tomcat 9 / JDK 11 호환성 점검 후 계획 일정에 이관. 이관 전까지는 접근 제어 강화</p></div><div class="field"><b>의료광고 심의 기준 표현 잔존 <span class="chip">중간</span></b><p>근거 — 진료안내 페이지 2곳에 '확실한 효과', '최고의 치료' 등 단정·최상급 문구</p><p>조치 — 원장 확인 후 중립적인 표현으로 교체하고 수정 이력에 근거를 남김</p></div><div class="field"><b>메인 이미지 과대 용량 <span class="chip">낮음</span></b><p>근거 — 메인 배너 5장 합계 6.8MB, 모바일 첫 화면 로딩 지연</p><p>조치 — 배너 교체 시 폭 1600px·WebP로 변환하는 업로드 규칙 적용</p></div><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("findings"); DEMO.footer();</script>
+
+</body>
+</html>

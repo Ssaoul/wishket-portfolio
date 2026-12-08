@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개요 · 한결원 웹케어 (제안용 데모)</title>
+<meta name="description" content="한결원 웹케어 개요 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="hero flow" style="background-image:url('assets/img/hero.svg')">
+<div class="hero-txt">
+<p class="eyebrow">Annual Care Desk for a JSP Clinic Website</p>
+<h1>요청은 제때, 백업은 매일</h1>
+<p>운영 중인 Java/JSP 사이트는 작은 문구 수정도 소스와 DB를 직접 고쳐야 합니다. 요청 기록이 남지 않으면 언제 반영됐는지 확인할 수 없고, 복원 테스트를 하지 않은 백업은 실제로 되살릴 수 있는지 알 수 없습니다.</p>
+</div></section><section class="wrap"><div class="stats"><div class="stat"><div class="n">영업일 2일</div><div class="l">일반 수정 반영 목표</div></div><div class="stat"><div class="n">매일 1회</div><div class="l">DB 자동 백업</div></div><div class="stat"><div class="n">월 1회</div><div class="l">복원 리허설</div></div><div class="stat"><div class="n">12회/년</div><div class="l">월간 점검 리포트</div></div></div><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section><section class="wrap"><div class="sec-head"><h2>진단 요약</h2><p>고치기 전에 현재를 수치로 세운다</p></div><table class="tbl"><thead><tr><th>항목</th><th>심각도</th><th>근거</th></tr></thead><tbody><tr><td>백업은 있으나 복원 검증 이력 없음</td><td><span class="chip">높음</span></td><td>최근 90일 덤프 파일 86건 중 4건이 0KB(디스크 용량 부족 시점). 복원 테스트 기록 0회</td></tr><tr><td>JSP 내 문자열 결합 SQL</td><td><span class="chip">높음</span></td><td>게시판·상담신청 JSP 14개 파일에서 request 파라미터를 SQL 문자열에 그대로 이어 붙임</td></tr><tr><td>게시 기간이 끝난 팝업 노출</td><td><span class="chip">중간</span></td><td>메인 팝업 7개 중 3개가 종료일(예: 2026.10.31 추석 진료 안내)을 넘겨 계속 노출 중</td></tr><tr><td>요청 처리 이력 부재</td><td><span class="chip">중간</span></td><td>수정 요청이 메신저·전화로 흩어져 있어 요청일과 반영일 대조 불가(최근 3개월 확인 가능 0건)</td></tr><tr><td>노후 런타임</td><td><span class="chip">중간</span></td><td>Tomcat 7.0.x / JDK 7 환경. 공식 보안 업데이트 종료 버전</td></tr></tbody></table></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("index"); DEMO.footer();</script>
+
+</body>
+</html>
