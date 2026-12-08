@@ -1,0 +1,49 @@
+{
+  "title": "쉬운폰 — 어르신용 큰 화면·음성 명령 안드로이드 간편 실행 앱 시안",
+  "roles": ["어르신", "보호자"],
+  "routes": [
+    { "hash": "#/", "name": "시연 가이드 · 요구사항 대응표", "role": "" },
+    { "hash": "#/senior/home?role=senior", "name": "어르신 홈 (큰 버튼 5개)", "role": "어르신" },
+    { "hash": "#/senior/voice?role=senior", "name": "말로 하기 (음성 명령)", "role": "어르신" },
+    { "hash": "#/senior/voice?say=%EA%B7%B8%20%EB%AD%90%EB%83%90%E2%80%A6%20%EC%A0%80%EA%B8%B0&role=senior", "name": "말로 하기 — 못 알아들었을 때 다시 묻기", "role": "어르신" },
+    { "hash": "#/senior/confirm/c1?type=call&heard=%EC%B2%AB%EC%A7%B8%20%EC%95%84%EB%93%A4%ED%95%9C%ED%85%8C%20%EC%A0%84%ED%99%94%20%EA%B1%B8%EC%96%B4%20%EC%A4%98&role=senior", "name": "걸기 전 확인", "role": "어르신" },
+    { "hash": "#/senior/call/c1?type=call&role=senior", "name": "전화 거는 중", "role": "어르신" },
+    { "hash": "#/senior/call/c5?type=video&live=1&role=senior", "name": "영상통화 — 연결된 화면(상대 크게·내 얼굴 작게)", "role": "어르신" },
+    { "hash": "#/guardian/contacts?role=guardian", "name": "가족 연락처 · 부르는 이름 관리", "role": "보호자" },
+    { "hash": "#/guardian/settings?role=guardian", "name": "화면 설정 (글자 크기·버튼 구성·고대비) + 어르신 홈 미리보기", "role": "보호자" },
+    { "hash": "#/guardian/log?role=guardian", "name": "사용 기록 (통화·음성 인식)", "role": "보호자" },
+    { "hash": "#/guardian/setup?role=guardian", "name": "안드로이드 설치·권한 (기본 홈 앱 지정·권한 요청)", "role": "보호자" },
+    { "hash": "#/senior/photos?role=senior", "name": "사진첩", "role": "어르신" },
+    { "hash": "#/senior/photo/p2?role=senior", "name": "사진 크게 보기", "role": "어르신" },
+    { "hash": "#/senior/music?play=1&role=senior", "name": "음악 듣기 (재생 중)", "role": "어르신" },
+    { "hash": "#/senior/kakao/k1?role=senior", "name": "카카오톡 — 가족 단체방 바로 열기", "role": "어르신" },
+    { "hash": "#/senior/kakao?role=senior", "name": "카카오톡 — 들어갈 방 고르기", "role": "어르신" },
+    { "hash": "#/guardian/plan?role=guardian", "name": "개발·배포 계획", "role": "보호자" },
+    { "hash": "#/senior/call/c5?type=video&role=senior", "name": "영상통화 — 연결하는 중", "role": "어르신" },
+    { "hash": "#/senior/contacts?type=call&role=senior", "name": "전화 — 가족 목록", "role": "어르신" },
+    { "hash": "#/senior/contacts?type=video&role=senior", "name": "영상통화 — 가족 목록", "role": "어르신" }
+  ],
+  "scenario": [
+    "어르신 화면을 열면 시계, '말로 하기', 큰 버튼 5개(전화·영상통화·카카오톡·사진·음악), 자주 거는 가족만 보인다",
+    "'말로 하기' → 마이크 → '첫째 아들한테 전화 걸어 줘' 를 누르면 '첫째 아들 김민수 님께 전화를 걸까요?' 확인이 뜬다",
+    "'그 뭐냐… 저기' 처럼 못 알아들으면 '누구에게 걸까요?' 하고 자주 거는 가족을 큰 버튼으로 보여 준다",
+    "'네' 를 누르면 통화 화면이 뜨고, 보호자 '사용 기록' 에 말한 문장과 함께 기록된다",
+    "보호자 '가족 연락처' 에서 새 가족과 부르는 이름을 추가하면, 어르신이 그 호칭으로 말해 바로 걸 수 있다",
+    "보호자 '화면 설정' 에서 글자 크기·고대비·버튼 표시/순서를 바꾸면 옆 미리보기와 어르신 홈에 즉시 반영된다",
+    "보호자 '안드로이드 설치·권한' 에서 기본 홈 앱 지정·전화/마이크/연락처 권한 흐름을 눌러 본다(마이크 거부 시 '말로 하기'가 숨겨짐)",
+    "영상통화를 걸면 3초 뒤 상대 화면이 크게, 내 얼굴은 오른쪽 위 작은 창으로 바뀌고 '소리 크게'·'카메라 전환' 큰 버튼이 보인다",
+    "'카카오톡' → '우리 가족 단체방' 을 누르거나 '가족 단체방 열어 줘' 라고 말하면 그 방으로 바로 들어간다"
+  ],
+  "requirements": [
+    { "req": "실행하면 큰 버튼 몇 개만 보이는 안드로이드 앱", "hash": "#/senior/home?role=senior" },
+    { "req": "실행하면 큰 버튼 몇 개만 보이는 (안드로이드 기본 홈 앱 지정·권한)", "hash": "#/guardian/setup?role=guardian" },
+    { "req": "전화", "hash": "#/senior/contacts?type=call&role=senior" },
+    { "req": "영상통화", "hash": "#/senior/call/c5?type=video&live=1&role=senior" },
+    { "req": "「첫째 아들에게 전화 걸어 줘」처럼 말로 전화·영상통화를 거는 음성 명령 기능", "hash": "#/senior/voice?role=senior" },
+    { "req": "사진", "hash": "#/senior/photos?role=senior" },
+    { "req": "카카오톡", "hash": "#/senior/kakao/k1?role=senior" },
+    { "req": "음악 듣기", "hash": "#/senior/music?play=1&role=senior" },
+    { "req": "스마트폰 사용이 어려운 어르신이 … 쉽게 쓸 수 있도록", "hash": "#/guardian/settings?role=guardian" },
+    { "req": "어르신이 무료로 편하게 쓰도록 공개 배포(상용화)", "hash": "#/guardian/plan?role=guardian" }
+  ]
+}
