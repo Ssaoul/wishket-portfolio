@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>세움모터스(가칭) — 공식 딜러 기업 홈페이지 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="시안 안내">
+    <div class="demo-bar__inner">
+      <span class="demo-bar__note">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <div class="role-tabs" role="tablist" aria-label="역할 전환" id="roleTabs"></div>
+      <button class="btn btn--ghost btn--xs" id="resetBtn" type="button">데모 초기화</button>
+    </div>
+  </div>
+  <header class="site-header" id="siteHeader"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div class="mobile-cta" id="mobileCta"></div>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+  <script src="data.js"></script>
+  <script src="images.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

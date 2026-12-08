@@ -1,0 +1,42 @@
+{
+  "title": "세움모터스(가칭) 공식 딜러 기업 홈페이지 — 전시장 찾기 · 시승·상담 신청 · SNS 자동 연동",
+  "roles": ["고객(방문자)", "본사 관리자", "대리점 직원"],
+  "routes": [
+    { "hash": "#/home?role=customer", "name": "홈 (시연 가이드·요구사항 대응표·판매 차종·SNS 소식)", "role": "고객(방문자)" },
+    { "hash": "#/models?role=customer", "name": "차량 라인업 (세단·해치백·SUV·미니밴 실측 비율 렌더)", "role": "고객(방문자)" },
+    { "hash": "#/models/terra?role=customer", "name": "차량 상세 (색상 변경·시승 가능 전시장)", "role": "고객(방문자)" },
+    { "hash": "#/branches?role=customer", "name": "전시장·대리점 찾기 (지도·지역/차종 필터)", "role": "고객(방문자)" },
+    { "hash": "#/branches/gangnam?role=customer", "name": "전시장 상세 (확대 지도·시승차·남은 시간)", "role": "고객(방문자)" },
+    { "hash": "#/booking?branch=gangnam&model=elan&type=시승&role=customer", "name": "시승·상담 신청", "role": "고객(방문자)" },
+    { "hash": "#/booking/check?mine=1&role=customer", "name": "신청 조회 (진행 상태 + 이 기기 내역)", "role": "고객(방문자)" },
+    { "hash": "#/news?role=customer", "name": "공식 SNS 소식 (자동 피드)", "role": "고객(방문자)" },
+    { "hash": "#/admin/sns?role=admin", "name": "SNS 연동 설정 (채널 연결·새 글 자동 표시·노출 관리)", "role": "본사 관리자" },
+    { "hash": "#/admin?role=admin", "name": "관리자 대시보드", "role": "본사 관리자" },
+    { "hash": "#/admin/leads?role=admin", "name": "신청 관리 목록", "role": "본사 관리자" },
+    { "hash": "#/admin/branches?role=admin", "name": "대리점 관리 (홈페이지 공개 전환·정보 수정)", "role": "본사 관리자" },
+    { "hash": "#/admin?role=staff&branch=gangnam", "name": "대리점 직원 — 오늘 할 일 (강남 전시장)", "role": "대리점 직원" },
+    { "hash": "#/booking/done/latest?role=customer", "name": "신청 완료 (직전 신청 — 강남 전시장 ELAN 시승)", "role": "고객(방문자)" },
+    { "hash": "#/about?role=customer", "name": "회사소개", "role": "고객(방문자)" },
+    { "hash": "#/news/p2?role=customer", "name": "소식 상세", "role": "고객(방문자)" },
+    { "hash": "#/admin/leads/@latest?role=admin", "name": "신청 상세·처리 기록 (가장 최근 신청)", "role": "본사 관리자" },
+    { "hash": "#/admin/leads?role=staff&branch=gangnam", "name": "대리점 직원 — 우리 지점 신청", "role": "대리점 직원" },
+    { "hash": "#/branches?region=광주·전라&role=customer", "name": "전시장 찾기 — 개점 예정 지역(광주·전라)", "role": "고객(방문자)" }
+  ],
+  "scenario": [
+    "홈에서 지역·차종을 골라 '시승 가능한 전시장 찾기'를 누른다 → 조건에 맞는 전시장만 지도와 목록에 표시된다",
+    "전시장 카드의 '이 전시장에서 시승' → 차종·날짜·시간을 고르고 이름·휴대폰·동의 후 신청한다 (이미 찬 시간은 '마감'). 접수번호는 '접수 월일+그날 순번'(예: R-1208-04)",
+    "완료 화면에서 접수번호를 확인하고, 상단 '본사 관리자로 보기' → 신청 관리 맨 위의 '신규' 신청을 열어 상태를 '연락 완료'로 바꾸고 담당자를 지정해 저장한다",
+    "'고객(방문자)로 보기' → 신청 조회에서 진행 상태가 바뀐 것을 확인한다 (이 기기에서 신청·조회한 내역이 목록으로 남는다)",
+    "관리자 'SNS 연동'에서 '지금 새 글 확인' → 홈 '공식 SNS 소식'에 새 글이 자동으로 나타난다. 대리점 관리에서 광주 대리점을 공개로 바꾸면 전시장 찾기에 바로 나타난다"
+  ],
+  "requirements": [
+    { "req": "새로 설립한 자동차 판매 법인의 기업 홈페이지를 개발합니다", "hash": "#/about?role=customer" },
+    { "req": "방문자가 산하 대리점 위치를 확인하고", "hash": "#/branches?role=customer" },
+    { "req": "시승·상담을 신청할 수 있으며", "hash": "#/booking?role=customer" },
+    { "req": "회사가 운영하는 SNS의 새 글이 홈페이지에 자동으로 표시되면 완료입니다", "hash": "#/news?role=customer" },
+    { "req": "SNS 연동", "hash": "#/admin/sns?role=admin" },
+    { "req": "다른 자동차 브랜드 딜러사의 기업 홈페이지와 비슷한 구성", "hash": "#/models?role=customer" },
+    { "req": "산하에 여러 대리점을 두고 있습니다", "hash": "#/admin/branches?role=admin" },
+    { "req": "시승·상담 신청 (접수 후 처리)", "hash": "#/admin/leads?role=admin" }
+  ]
+}
