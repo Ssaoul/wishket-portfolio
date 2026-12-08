@@ -1,0 +1,38 @@
+{
+  "title": "세 매장 재고판 — 아이스크림·과자 매장 3곳 재고 관리",
+  "roles": ["대표(본사)", "매장 직원"],
+  "routes": [
+    { "hash": "#/start", "name": "시작 화면 — 대표/직원 중 누구로 볼지 고르기", "role": "공통" },
+    { "hash": "#/home?role=admin", "name": "대시보드 (시연 가이드·요구사항 대응표·부족 알림)", "role": "대표(본사)" },
+    { "hash": "#/stock?role=admin&store=all", "name": "재고 현황 — 세 매장 나란히", "role": "대표(본사)" },
+    { "hash": "#/stock?role=admin&store=s2", "name": "재고 현황 — 매장별", "role": "대표(본사)" },
+    { "hash": "#/entry?role=admin&store=s1&type=in", "name": "입출고 입력 (매장 선택)", "role": "대표(본사)" },
+    { "hash": "#/history?role=admin", "name": "입출고 내역 (취소된 건·취소 요청·되돌리기)", "role": "대표(본사)" },
+    { "hash": "#/products?role=admin", "name": "상품 관리 목록", "role": "대표(본사)" },
+    { "hash": "#/products/new?role=admin", "name": "상품 등록", "role": "대표(본사)" },
+    { "hash": "#/products/p03?role=admin", "name": "상품 수정", "role": "대표(본사)" },
+    { "hash": "#/stores?role=admin", "name": "매장 관리", "role": "대표(본사)" },
+    { "hash": "#/home?role=staff&store=s2", "name": "직원 홈 (오늘 할 일)", "role": "매장 직원" },
+    { "hash": "#/entry?role=staff&store=s2&type=out", "name": "직원 출고 입력 (휴대폰 · 수량만 입력)", "role": "매장 직원" },
+    { "hash": "#/entry?role=staff&store=s2&type=in", "name": "직원 입고 입력 (휴대폰 · 납품 들어왔을 때)", "role": "매장 직원" },
+    { "hash": "#/entry?role=staff&store=s2&type=move", "name": "직원 매장 이동 입력 (휴대폰 · 다른 매장으로 보낼 때)", "role": "매장 직원" },
+    { "hash": "#/stock?role=staff&store=s2", "name": "직원 재고 현황 (우리 매장 · 다른 매장은 조회만)", "role": "매장 직원" },
+    { "hash": "#/history?role=staff&store=s2", "name": "직원 입출고 내역 (오늘 내 입력 취소 · 대표에게 취소 요청)", "role": "매장 직원" }
+  ],
+  "scenario": [
+    "상단 '매장 직원으로 보기'를 누른다 — 역앞점 직원 화면(휴대폰용)으로 바뀐다",
+    "'출고 입력'에서 상품 2~3개에 수량만 넣고 '출고 저장'을 누른다 — 재고보다 많이 넣으면 저장이 막힌다",
+    "'재고 현황'에서 방금 입력한 만큼 수량이 줄고, 기준 수량 아래면 '부족' 배지가 붙은 것을 확인한다",
+    "직원 '입출고 내역'에서 오늘 내가 넣은 건은 '⋯ → 입력 취소', 지난 건은 '⋯ → 대표에게 취소 요청'을 누른다 (누르면 확인 창이 한 번 더 뜬다)",
+    "'대표로 보기'로 돌아와 대시보드의 부족 알림·최근 7일 그래프·입출고 내역에 반영된 것을 확인하고, 잘못 넣은 건은 '⋯ → 입력 취소'로 되돌린다",
+    "'상품 관리'에서 새 상품을 등록하면 세 매장 입력 화면에 바로 나타난다"
+  ],
+  "requirements": [
+    { "req": "아이스크림·과자를 판매하는 매장 3곳의 재고를 한곳에서 조회하고 관리", "hash": "#/stock?role=admin&store=all" },
+    { "req": "매장별 재고 현황을 확인", "hash": "#/home?role=admin" },
+    { "req": "입고·출고 수량을 직접 입력해 재고를 관리", "hash": "#/entry?role=admin&store=s1&type=in" },
+    { "req": "처음 구축할 때 판매 상품을 미리 등록해 두고", "hash": "#/products?role=admin" },
+    { "req": "그 뒤로는 수량만 입력해 편하게 쓰는 구조", "hash": "#/entry?role=staff&store=s2&type=out" },
+    { "req": "내부용 웹 시스템", "hash": "#/home?role=staff&store=s2" }
+  ]
+}
