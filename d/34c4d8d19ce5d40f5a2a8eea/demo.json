@@ -1,0 +1,37 @@
+{
+  "title": "크레인잇다 — 크레인 기사·사업주 매칭 모바일 웹 (제안용 시안)",
+  "roles": ["기사", "사업주", "관리자"],
+  "routes": [
+    { "hash": "#/admin/verify?role=admin", "name": "관리자 인증·승인 (사업자 등록증 심사 → [승인])", "role": "관리자" },
+    { "hash": "#/admin/members?role=admin", "name": "관리자 회원 관리", "role": "관리자" },
+    { "hash": "#/admin/dashboard?role=admin", "name": "관리자 현황판 (전국 17개 시·도)", "role": "관리자" },
+    { "hash": "#/admin/requests?role=admin", "name": "매칭 관리 목록", "role": "관리자" },
+    { "hash": "#/admin/match/r2?role=admin", "name": "매칭 연결 (추천 후보)", "role": "관리자" },
+    { "hash": "#/driver/home?role=driver", "name": "기사 홈 (연결된 일감 수락/거절)", "role": "기사" },
+    { "hash": "#/driver/jobs?role=driver", "name": "기사 내 일감", "role": "기사" },
+    { "hash": "#/driver/profile?role=driver", "name": "기사 경력·개인정보 등록", "role": "기사" },
+    { "hash": "#/biz/home?role=biz", "name": "사업주 홈 (재심사 중 · 요청 등록 잠금)", "role": "사업주" },
+    { "hash": "#/biz/verify?role=biz", "name": "사업자 등록증 인증", "role": "사업주" },
+    { "hash": "#/biz/drivers?role=biz", "name": "기사 찾기 (지역·장비·톤수 필터)", "role": "사업주" },
+    { "hash": "#/biz/driver/d1?role=biz", "name": "기사 상세 (인증 전 요청 잠금 표시)", "role": "사업주" },
+    { "hash": "#/biz/requests?role=biz", "name": "내 요청 진행상황", "role": "사업주" }
+  ],
+  "scenario": [
+    "사업주로 보기 › 홈: 하늘터건설은 대표자 변경으로 등록증을 재제출해 재심사 중이다. 지난 완료·확정 요청은 보이지만 '매칭 요청 등록'은 '인증 후 가능'으로 잠겨 있다.",
+    "관리자로 보기 › 인증·승인: 등록증 내용을 보고 하늘터건설을 [승인]한다.",
+    "사업주 › 기사 찾기: 지역 경기·장비 하이드로크레인으로 걸러 김○현 기사를 열고 [이 기사로 매칭 요청]을 보낸다.",
+    "관리자 › 매칭 관리: 새 요청을 열어 적합도 점수순 추천 후보 중 [이 기사 연결]을 누른다.",
+    "기사로 보기 › 홈: 김도현 기사가 연결된 일감을 [수락]하면, 사업주 ‘내 요청’에 확정 상태와 기사 이름이 나타난다."
+  ],
+  "requirements": [
+    { "req": "기사는 경력과 개인정보를 등록하고", "hash": "#/driver/profile?role=driver" },
+    { "req": "사업주는 사업자 등록증으로 인증한 뒤", "hash": "#/biz/verify?role=biz" },
+    { "req": "필요한 기사를 고릅니다", "hash": "#/biz/drivers?role=biz" },
+    { "req": "관리자가 사업주와 기사의 매칭을 연결합니다", "hash": "#/admin/requests?role=admin" },
+    { "req": "기사 화면", "hash": "#/driver/home?role=driver" },
+    { "req": "사업주 화면", "hash": "#/biz/home?role=biz" },
+    { "req": "관리자 화면", "hash": "#/admin/verify?role=admin" },
+    { "req": "모바일 웹에서 동작하고", "hash": "#/driver/jobs?role=driver" },
+    { "req": "전국 단위로 운영할 수 있으면", "hash": "#/admin/dashboard?role=admin" }
+  ]
+}
