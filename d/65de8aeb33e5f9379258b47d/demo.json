@@ -1,0 +1,38 @@
+{
+  "title": "참여형 농장 고객 웹플랫폼 고도화 — 고객 구역 사진·성장일지·수확 요청 + 운영자 통합 관리",
+  "roles": ["시연 안내", "고객(참여 팀)", "운영자"],
+  "routes": [
+    { "hash": "#/", "name": "시연 안내 · 요구사항 대응표", "role": "guide" },
+    { "hash": "#/a/access?role=admin&team=T01&try=B-02&autocheck=1", "name": "운영자 · 권한 분리 검수 · 현장 검수표 (자동 점검 결과 체크)", "role": "admin" },
+    { "hash": "#/c/home?role=customer&team=T01", "name": "고객 · 내 구역 (최신 사진·생육 단계)", "role": "customer" },
+    { "hash": "#/c/photos?role=customer&team=T01", "name": "고객 · 농장 사진 (하루 3번 자동 촬영·성장 비교)", "role": "customer" },
+    { "hash": "#/c/journal?role=customer&team=T01", "name": "고객 · 성장일지", "role": "customer" },
+    { "hash": "#/c/harvest?role=customer&team=T01", "name": "고객 · 수확 요청", "role": "customer" },
+    { "hash": "#/a/dash?role=admin", "name": "운영자 · 운영 현황", "role": "admin" },
+    { "hash": "#/a/zones?role=admin", "name": "운영자 · 구역 관리 (40구역 지도)", "role": "admin" },
+    { "hash": "#/a/zone/A-01?role=admin", "name": "운영자 · 구역 상세 (배정·사진 숨김·일지·수확 이력)", "role": "admin" },
+    { "hash": "#/a/teams?role=admin", "name": "운영자 · 고객(팀) 관리", "role": "admin" },
+    { "hash": "#/a/devices?role=admin", "name": "운영자 · 촬영폰 관리 (촬영→고객 게시)", "role": "admin" },
+    { "hash": "#/a/content?role=admin", "name": "운영자 · 성장일지·공지", "role": "admin" },
+    { "hash": "#/a/harvest?role=admin", "name": "운영자 · 수확 요청 처리", "role": "admin" }
+  ],
+  "scenario": [
+    "고객으로 보기 → 내 구역(A-01)에서 오늘 아침 자동 촬영 사진과 생육 단계를 확인한다",
+    "운영자 › 촬영폰 관리에서 CAM-01 [지금 촬영]을 누른다 (A-01~A-05에 사진 5장 업로드)",
+    "고객 › 농장 사진을 열어 방금 찍힌 사진이 맨 앞에 올라온 것을 확인한다",
+    "고객 › 수확 요청을 보낸 뒤 운영자 › 수확 요청 처리에서 [일정 확정] → 고객 화면 상태가 '일정 확정'으로 바뀐다",
+    "운영자 › 권한 분리 검수에서 팀을 바꿔 다른 구역 차단을 확인하고 [자동 점검 실행]으로 현장 검수표를 채운다"
+  ],
+  "requirements": [
+    { "req": "고객 40팀이 자기 재배구역 … 웹에서 확인", "hash": "#/c/home?role=customer" },
+    { "req": "실제 농장 사진", "hash": "#/c/photos?role=customer" },
+    { "req": "성장일지", "hash": "#/c/journal?role=customer" },
+    { "req": "수확 요청 현황", "hash": "#/c/harvest?role=customer" },
+    { "req": "농장에 설치한 스마트폰이 자동으로 찍은 사진이 고객 웹페이지까지 실제로 이어지고", "hash": "#/a/devices?role=admin" },
+    { "req": "운영자가 장비 … 관리", "hash": "#/a/devices?role=admin" },
+    { "req": "콘텐츠 … 관리", "hash": "#/a/content?role=admin" },
+    { "req": "고객 … 관리", "hash": "#/a/teams?role=admin" },
+    { "req": "구역을 함께 관리", "hash": "#/a/zones?role=admin" },
+    { "req": "40개 고객 구역의 데이터·권한이 분리된 상태를 현장에서 검수", "hash": "#/a/access?role=admin&team=T01&try=B-02&autocheck=1" }
+  ]
+}

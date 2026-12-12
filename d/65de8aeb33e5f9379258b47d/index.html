@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>참여형 농장 고객 웹플랫폼 · 제안용 시안</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21V11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z" fill="currentColor" opacity=".85"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7Z" fill="currentColor" opacity=".6"/></svg>
+        <span>함께키움 농장</span>
+      </a>
+      <nav class="roles" id="roleTabs" aria-label="역할 전환">
+        <button data-role="guide">시연 안내</button>
+        <button data-role="customer">고객으로 보기</button>
+        <button data-role="admin">운영자로 보기</button>
+      </nav>
+      <button class="btn btn--ghost btn--sm" id="resetBtn" title="모든 변경을 지우고 처음 데이터로 되돌립니다">데모 초기화</button>
+    </div>
+    <div class="disclaimer">제안용 시안 · 모든 데이터는 가상입니다</div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="sidenav" id="sidenav"></aside>
+    <main id="app" class="main" tabindex="-1"></main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="고객 메뉴"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
