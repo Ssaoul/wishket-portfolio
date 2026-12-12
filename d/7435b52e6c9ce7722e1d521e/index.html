@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정기결제 점검 콘솔 — 제안용 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/admin/home">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="2"/><path d="M6 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 15.2l1.6 1.4 2.9-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>정기결제 점검 콘솔</span>
+      </a>
+      <span class="disclaimer">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <div class="role-tabs" role="tablist" aria-label="역할 전환">
+        <button type="button" data-role="admin" role="tab">운영자로 보기</button>
+        <button type="button" data-role="member" role="tab">회원으로 보기</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetBtn" title="모든 변경을 지우고 처음 상태로">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        데모 초기화
+      </button>
+    </div>
+    <nav class="subnav" id="subnav"></nav>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

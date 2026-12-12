@@ -1,0 +1,42 @@
+{
+  "title": "나이스페이 정기결제 점검 콘솔 — 운영 상점 오류 진단 · 수정 전/후 검증 · 이용권 반영 시안",
+  "roles": ["운영자", "회원"],
+  "routes": [
+    { "hash": "#/admin/home", "name": "운영 현황 · 시연 가이드 · 요구사항 대응표", "role": "운영자" },
+    { "hash": "#/admin/diagnosis", "name": "원인 진단 (수정 적용 전/후 토글 · 구성도 · 설정 비교 · 점검 항목)", "role": "운영자" },
+    { "hash": "#/admin/events", "name": "결제 기록 (카드 등록·결제·갱신·취소·환불·해지)", "role": "운영자" },
+    { "hash": "#/admin/events?type=void", "name": "결제 기록 · 결제 취소 건", "role": "운영자" },
+    { "hash": "#/admin/events?applied=no", "name": "결제 기록 · 이용권 미반영 건", "role": "운영자" },
+    { "hash": "#/admin/event/ev-2031", "name": "결제 기록 상세 · 결과 통보 원문 · 재처리", "role": "운영자" },
+    { "hash": "#/admin/event/ev-2033", "name": "결제 기록 상세 · 중복 승인 결제 취소", "role": "운영자" },
+    { "hash": "#/admin/members", "name": "회원 이용권 목록", "role": "운영자" },
+    { "hash": "#/admin/member/m09", "name": "회원 상세 · 회원 환불 요청 승인", "role": "운영자" },
+    { "hash": "#/admin/member/m02", "name": "회원 상세 · 운영자 직권 환불", "role": "운영자" },
+    { "hash": "#/admin/renewals", "name": "갱신 결제 실행 · 해지 예약은 결제 안 함", "role": "운영자" },
+    { "hash": "#/me/home?role=member&member=m01", "name": "회원 · 내 이용권 (미가입)", "role": "회원" },
+    { "hash": "#/me/subscribe?role=member&member=m01", "name": "회원 · 플랜 선택·카드 등록 (서버 수정 전/후에 따라 결과 달라짐)", "role": "회원" },
+    { "hash": "#/me/history?role=member&member=m02", "name": "회원 · 결제 내역·해지·환불 요청", "role": "회원" },
+    { "hash": "#/admin/member/m11", "name": "회원 상세 · 미반영(결제 확인 중) 회원", "role": "운영자" },
+    { "hash": "#/me/subscribe?role=member&member=m02", "name": "회원 · 구독·카드 (이용 중 회원의 카드 변경)", "role": "회원" },
+    { "hash": "#/me/home?role=member&member=m11", "name": "회원 · 내 이용권 (결제 확인 중)", "role": "회원" }
+  ],
+  "scenario": [
+    "운영 현황에서 12월 1일 운영 상점 전환 뒤 결제 실패가 급증한 그래프와 '지금 처리할 일'을 본다",
+    "원인 진단에서 원인 발견 2건(모바일 경로 서명 키가 테스트 값, Supabase 쓰기 권한)과 테스트/운영 설정 비교표를 확인한다",
+    "회원으로 보기 → 김하늘 카드 등록 → 수정 전이라 '서명 검증 실패'로 막히는 증상을 재현한다",
+    "원인 진단의 '수정 적용 전/후'를 두 항목 모두 '적용 후'로 바꾸고 김하늘로 다시 등록 → 결제 승인과 이용권 반영이 바로 이어지는지 검증한다",
+    "결제 기록 · 미반영에서 '미반영 일괄 재처리'로 수정 전에 승인된 3명의 이용권을 연다",
+    "갱신 결제에서 해지 예약(윤도현)은 '결제 안 함 · 12/20 이용 종료'로 표시되는 것을 보고 '오늘 갱신 실행'을 누른다",
+    "결제 기록 · 결제 취소에서 중복 승인 취소·당일 승인 취소가 이용권에 준 영향을 보고, 오승우 회원의 환불 요청을 승인한다"
+  ],
+  "requirements": [
+    { "req": "정기결제가 운영 상점에서 동작하지 않는 원인을 진단", "hash": "#/admin/diagnosis" },
+    { "req": "운영 상점에서 카드 등록과 정기결제 승인이 되고", "hash": "#/me/subscribe?role=member&member=m01" },
+    { "req": "결제·갱신·취소·환불 결과가", "hash": "#/admin/events" },
+    { "req": "회원 이용권에 맞게 반영되면 완료로 봅니다", "hash": "#/admin/members" },
+    { "req": "갱신", "hash": "#/admin/renewals" },
+    { "req": "취소", "hash": "#/admin/events?type=void" },
+    { "req": "사용자: 서비스 회원(정기결제 이용자)", "hash": "#/me/home?role=member&member=m01" },
+    { "req": "사용 환경: 웹 브라우저, Cloudflare Workers 서버, Supabase", "hash": "#/admin/diagnosis" }
+  ]
+}
