@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>머니온에어(가칭) — 재테크 전문가 라이브 회원제 웹 시안</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/" aria-label="시안 안내로">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#123456"/><path d="M5 18l5-6 4 3 6-8" stroke="#5fd1b6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7" r="2.2" fill="#ff6b6b"/></svg>
+      <span>머니온에어<small>(가칭)</small></span>
+    </a>
+    <span class="demo-note">제안용 시안 · 모든 데이터는 가상입니다</span>
+    <div class="roles" role="tablist" aria-label="역할 전환">
+      <button data-act="role" data-role="guest" role="tab">비회원으로 보기</button>
+      <button data-act="role" data-role="member" role="tab">구독 회원으로 보기</button>
+      <button data-act="role" data-role="admin" role="tab">관리자로 보기</button>
+    </div>
+    <button class="btn btn-ghost btn-sm reset" data-act="reset" title="모든 변경을 지우고 처음 상태로">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      데모 초기화
+    </button>
+  </div>
+  <nav id="subnav" class="subnav"></nav>
+</header>
+<main id="app" class="app"></main>
+<nav id="tabbar" class="tabbar"></nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
