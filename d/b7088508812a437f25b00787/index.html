@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온음 코인노래 — 리뉴얼 시안</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demobar" role="region" aria-label="시안 조작 바">
+    <div class="demobar__in">
+      <span class="demobar__label">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <div class="roletabs" role="tablist" aria-label="역할 전환">
+        <button class="roletab" data-role="customer" role="tab">이용객으로 보기</button>
+        <button class="roletab" data-role="owner" role="tab">예비 점주로 보기</button>
+        <button class="roletab" data-role="admin" role="tab">본사 관리자로 보기</button>
+      </div>
+      <div class="demobar__right">
+        <a class="demobar__link" href="#/">시연 안내</a>
+        <button class="btn btn--ghost btn--xs" id="resetBtn" type="button">데모 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <div class="floating-cta" id="floatingCta"></div>
+  <nav class="mobile-bar" id="mobileBar" aria-label="빠른 문의"></nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

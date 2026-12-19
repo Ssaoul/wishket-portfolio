@@ -1,0 +1,46 @@
+{
+  "title": "코인노래방 프랜차이즈 웹사이트 리뉴얼 시안 — 문의 동선 중심 (온음 코인노래, 가칭)",
+  "roles": ["이용객", "예비 점주", "본사 관리자"],
+  "routes": [
+    { "hash": "#/", "name": "시연 안내 · 요구사항 대응표", "role": "공통" },
+    { "hash": "#/home?role=customer", "name": "메인 (이용객/예비 점주 동선 분리 · 문의 버튼)", "role": "이용객" },
+    { "hash": "#/price?role=customer", "name": "요금 안내", "role": "이용객" },
+    { "hash": "#/franchise/cost?role=owner", "name": "창업 비용 (룸 수별 계산)", "role": "예비 점주" },
+    { "hash": "#/franchise/apply?role=owner", "name": "창업 상담 신청", "role": "예비 점주" },
+    { "hash": "#/support/inquiry?role=customer", "name": "이용 문의 (자동 답변 제안)", "role": "이용객" },
+    { "hash": "#/support/faq?role=customer", "name": "자주 묻는 질문", "role": "이용객" },
+    { "hash": "#/done?role=owner", "name": "접수 완료", "role": "예비 점주" },
+    { "hash": "#/admin?role=admin", "name": "문의 현황 (문의 버튼별 접수 건수 비교)", "role": "본사 관리자" },
+    { "hash": "#/admin/stores?role=admin", "name": "매장 관리 (매장 직접 수정)", "role": "본사 관리자" },
+    { "hash": "#/admin/prices?role=admin", "name": "요금 관리 (요금 직접 수정)", "role": "본사 관리자" },
+    { "hash": "#/admin/inquiries?role=admin", "name": "문의함", "role": "본사 관리자" },
+    { "hash": "#/admin/inquiries/q012?role=admin", "name": "문의 상세 (상태·숙려기간 계산)", "role": "본사 관리자" },
+    { "hash": "#/admin/notices?role=admin", "name": "공지 관리", "role": "본사 관리자" },
+    { "hash": "#/stores?role=customer", "name": "매장 찾기", "role": "이용객" },
+    { "hash": "#/stores/s01?role=customer", "name": "매장 상세 (약도)", "role": "이용객" },
+    { "hash": "#/brand/space?role=customer", "name": "공간·시설", "role": "이용객" },
+    { "hash": "#/brand?role=customer", "name": "브랜드 이야기", "role": "이용객" },
+    { "hash": "#/guide?role=customer", "name": "이용 안내", "role": "이용객" },
+    { "hash": "#/franchise?role=owner", "name": "창업 안내", "role": "예비 점주" },
+    { "hash": "#/franchise/process?role=owner", "name": "개설 절차 (숙려기간)", "role": "예비 점주" },
+    { "hash": "#/support/notice?role=customer", "name": "공지·이벤트", "role": "이용객" },
+    { "hash": "#/support/notice/n10?role=customer", "name": "공지 상세", "role": "이용객" },
+    { "hash": "#/proposal", "name": "적용 방식·일정 제안", "role": "공통" }
+  ],
+  "scenario": [
+    "이용객으로 보기 상태에서 메인을 연다 — 주황색 주 버튼은 '이용 문의'. PC는 오른쪽 아래 떠 있는 버튼, 모바일은 하단 고정 바로 항상 보인다",
+    "메인의 '창업을 알아보고 계신가요?' → 창업 비용에서 룸 수를 바꿔 비용 범위를 확인한다 (예비 점주 화면에서는 주 버튼이 '창업 상담 신청'으로 바뀐다)",
+    "'이 조건으로 상담 신청'을 눌러 필수 4칸(이름·연락처·희망 지역·동의)을 채우고 접수한다",
+    "본사 관리자로 보기 → 문의함 맨 위의 방금 접수한 건을 열어 상태를 '연락완료'로 바꾸고 저장한다. 문의 현황에서 버튼 위치별 접수 건수가 올라간 것을 확인한다",
+    "매장 관리에서 매장을 추가하거나 상태를 바꾸고, 매장 찾기 화면에 반영됐는지 확인한다"
+  ],
+  "requirements": [
+    { "req": "기존 웹사이트 화면 약 20장 UI/UX 리뉴얼", "hash": "#/" },
+    { "req": "눈에 띄는 문의 버튼 배치 및 시각적 강조", "hash": "#/home?role=customer" },
+    { "req": "모바일 문의 접근 동선 개선", "hash": "#/franchise/apply?role=owner" },
+    { "req": "PC·모바일 반응형 퍼블리싱", "hash": "#/stores?role=customer" },
+    { "req": "문의 방식: 채팅, 자동 답변 등 특정 방식은 정하지 않았으며, 문의가 잘 들어오는 화면 구성을 제안받아 결정", "hash": "#/support/inquiry?role=customer" },
+    { "req": "문의가 잘 들어오도록 하는 화면 구성과 문의 버튼 배치 제안", "hash": "#/admin?role=admin" },
+    { "req": "기존 사이트에 퍼블리싱 결과를 적용하는 방식", "hash": "#/proposal" }
+  ]
+}
