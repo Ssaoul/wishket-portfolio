@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발견 항목 · 온결 사이트케어 (제안용 데모)</title>
+<meta name="description" content="온결 사이트케어 발견 항목 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>발견 항목</h2><p>무엇이 병목인지와 그 근거</p></div><div class="field"><b>소스코드와 운영 서버 배포본 불일치 가능성 <span class="chip">높음</span></b><p>근거 — 합성 점검 예시: 수령 소스 빌드 결과 JSP 142개 중 9개가 운영본과 해시 불일치. 운영 서버에서 직접 수정된 흔적으로 추정</p><p>조치 — 운영 배포본을 기준 원본으로 먼저 백업하고, 차이 파일을 목록화한 뒤 소스 저장소에 반영해 '빌드 재현 가능' 상태를 확보</p></div><div class="field"><b>재무제표 게시 경로가 하드코딩됨 <span class="chip">중간</span></b><p>근거 — 합성 예시: 연도별 재무제표 PDF 링크 5건 중 2건이 파일 경로를 JSP에 직접 기입. 요청번호 MR-2026-03 처리 시 페이지 3곳을 수동 수정</p><p>조치 — 3월 결산 게시 절차서를 만들고, 경로 변경이 필요한 위치를 한 파일로 모아 다음 해 게시 시간을 줄임</p></div><div class="field"><b>인증서 이미지 중 만료 표기 잔존 <span class="chip">중간</span></b><p>근거 — 합성 예시: 인증서 게시물 11건 중 유효기간이 지난 인증 2건이 '현재 보유'로 노출</p><p>조치 — 인증서별 유효기간 목록을 만들고 만료 60일 전 담당자에게 갱신 여부를 확인 요청</p></div><div class="field"><b>제품 스펙 페이지 깨진 링크 <span class="chip">낮음</span></b><p>근거 — 합성 크롤링 예시: 제품 스펙 페이지 38개에서 404 응답 4건(카탈로그 PDF 3, 이미지 1)</p><p>조치 — 원본 파일 확보 후 링크 복구, 파일이 없으면 담당자 확인 후 링크 제거</p></div><div class="field"><b>오류 로그 보관 기간 부족 <span class="chip">높음</span></b><p>근거 — 합성 예시: 애플리케이션 로그 보관 7일, 500 오류 발생 시점 재현 불가 사례 1건(접수 ER-2026-11)</p><p>조치 — 로그 보관을 90일로 늘리고 500 오류 발생 시 알림을 받아 원인 파악 시간을 확보</p></div><div class="field"><b>백업 복원을 한 번도 시험하지 않음 <span class="chip">높음</span></b><p>근거 — 합성 예시: DB 백업 파일은 일 1회 생성되지만 복원 리허설 기록 0회. 최근 백업 1건은 용량 0KB로 실패</p><p>조치 — 인수 첫 달에 별도 환경에서 복원 리허설 1회, 이후 분기 1회 반복하고 결과를 기록</p></div><div class="field"><b>범위 외 주문 시스템과의 경계 불명확 <span class="chip">낮음</span></b><p>근거 — 합성 예시: 홈페이지와 로그인 주문 시스템이 같은 WAS에서 구동, 재시작 시 양쪽 동시 중단</p><p>조치 — 재시작·배포 작업 전 주문 시스템 담당과 일정을 공유하는 절차를 합의하고 영향 범위를 문서화</p></div><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("findings"); DEMO.footer();</script>
+
+</body>
+</html>

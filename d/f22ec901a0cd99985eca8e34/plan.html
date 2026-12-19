@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실행 계획 · 온결 사이트케어 (제안용 데모)</title>
+<meta name="description" content="온결 사이트케어 실행 계획 — 제안용 데모 · 합성 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main>
+<section class="wrap"><div class="sec-head"><h2>실행 계획</h2><p>되돌릴 수 없는 작업은 따로 표시한다</p></div><table class="tbl"><thead><tr><th>단계</th><th>기간</th><th>작업</th><th>산출물</th></tr></thead><tbody><tr><td>1. 인수인계</td><td>계약 후 1~2주</td><td>소스코드 수령, 운영 서버 접근 권한 확보, 운영 배포본 전체 백업</td><td>원본 백업본, 접근 권한 목록, 인수 체크리스트</td></tr><tr><td>2. 현황 진단</td><td>3~4주차</td><td>빌드 재현, 소스·운영본 차이 비교, 링크·인증서·로그·백업 점검</td><td>진단 보고서(발견 항목·심각도·조치 방향)</td></tr><tr><td>3. 안정화</td><td>2개월차</td><td>깨진 링크 복구, 로그 보관 연장, 백업 복원 리허설, 범위 외 시스템 경계 합의</td><td>조치 결과표, 복원 리허설 기록</td></tr><tr><td>4. 상시 운영</td><td>3~11개월차</td><td>콘텐츠 수정 요청 처리, 3월 재무제표 게시, 오류 접수·원인 파악·복구, 분기 복원 리허설</td><td>요청별 처리 이력, 월간 운영 요약</td></tr><tr><td>5. 연말 정리</td><td>12개월차</td><td>1년 요청·오류 이력 정리, 모바일 대응 등 다음 해 검토 사항 정리</td><td>연간 운영 보고서, 차기 인수인계 문서</td></tr></tbody></table><p class="note">되돌릴 수 없는 작업은 운영 DB 변경, 운영 서버 파일 덮어쓰기, 기존 운영 주체의 서버 해지입니다. 모든 수정은 직전 운영본을 날짜별로 백업한 뒤 진행하고, 문제가 생기면 백업본으로 즉시 되돌립니다. 서버 이관이 결정되더라도 새 환경에서 복원 리허설과 담당자 확인이 끝나기 전에는 기존 서버를 해지하지 않도록 순서를 고정합니다.</p><p class="note">⚠ 이 화면의 모든 값은 <b>합성 데이터</b>입니다. 납품물이 아니라 제안용 시안입니다.</p></section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>DEMO.chrome("plan"); DEMO.footer();</script>
+
+</body>
+</html>
