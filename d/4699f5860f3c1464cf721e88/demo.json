@@ -1,0 +1,47 @@
+{
+  "title": "음악학원 운영·교육 프로그램 3종 (운영 관리 · 음악이론 문제은행 · 학생 성장리포트) — 프로그램별 판매·이용권 시안",
+  "roles": ["방문자", "원장님", "선생님", "학부모", "본사 관리자"],
+  "routes": [
+    { "hash": "#/ops/attendance?role=director", "name": "출석 체크 (오늘 오후 수업 체크)", "role": "원장님" },
+    { "hash": "#/store?role=visitor", "name": "프로그램 판매 페이지 (실제 화면 썸네일 · 눌러서 크게 보기)", "role": "방문자" },
+    { "hash": "#/quiz?role=director&academy=a3", "name": "미구매 프로그램 잠김 화면 (운영 관리만 산 학원)", "role": "원장님" },
+    { "hash": "#/admin?role=admin", "name": "본사 판매 현황", "role": "본사 관리자" },
+    { "hash": "#/admin/licenses?role=admin", "name": "본사 · 학원별 이용권 켜기·끄기", "role": "본사 관리자" },
+    { "hash": "#/ops?role=director", "name": "운영 관리 · 오늘 현황", "role": "원장님" },
+    { "hash": "#/ops/students?role=director", "name": "학생 관리 목록", "role": "원장님" },
+    { "hash": "#/ops/student/s1?role=director", "name": "학생 상세·수정", "role": "원장님" },
+    { "hash": "#/quiz?role=teacher", "name": "음악이론 문제은행 · 문제 목록 (악보 그림)", "role": "선생님" },
+    { "hash": "#/quiz/sets/new?role=teacher", "name": "새 시험지 만들기·학생 배정", "role": "선생님" },
+    { "hash": "#/quiz/results?role=teacher&set=qs3", "name": "채점 결과 · 문항별 정답률", "role": "선생님" },
+    { "hash": "#/parent/quiz/qs3?role=parent", "name": "학부모 휴대폰 · 이론 숙제 풀기", "role": "학부모" },
+    { "hash": "#/report/s1?role=teacher&month=2026-12", "name": "성장리포트 상세·작성 (차트·평가)", "role": "선생님" },
+    { "hash": "#/parent/report?role=parent&month=2026-11", "name": "학부모 · 성장리포트 보기", "role": "학부모" },
+    { "hash": "#/ops/payments?role=director", "name": "원비 수납", "role": "원장님" },
+    { "hash": "#/quiz/new?role=teacher", "name": "문제 등록 (악보 그림 미리보기)", "role": "선생님" },
+    { "hash": "#/quiz/sets?role=teacher", "name": "시험지·숙제 목록", "role": "선생님" },
+    { "hash": "#/report?role=teacher&month=2026-11", "name": "성장리포트 목록", "role": "선생님" },
+    { "hash": "#/parent?role=parent", "name": "학부모 홈 (휴대폰)", "role": "학부모" },
+    { "hash": "#/parent/attend?role=parent", "name": "학부모 · 출석·원비", "role": "학부모" },
+    { "hash": "#/admin/orders?role=admin", "name": "주문 내역", "role": "본사 관리자" }
+  ],
+  "scenario": [
+    "원장님으로 보기 → 출석 체크에서 오늘 오후 수업 학생에게 [출석]을 누르면 오늘 현황 숫자가 바로 바뀐다",
+    "선생님으로 보기 → 문제 목록에서 문제를 체크하고 [시험지 만들기] → 이서윤 학생에게 배정해 숙제로 보낸다",
+    "학부모로 보기(휴대폰) → 숙제를 풀고 제출하면 자동 채점되고, 선생님 채점 결과에도 반영된다",
+    "선생님으로 이서윤 12월 성장리포트(작성 중)를 열어 11월보다 오른 평가를 확인하고, 한마디를 적어 [학부모에게 공개] → 학부모 성장리포트에서 확인한다",
+    "운영 관리만 산 학원으로 문제은행을 열면 잠김 화면이 나오고, 본사 관리자가 이용권을 켜고 끄면 원장님 메뉴가 바로 열리고 잠긴다"
+  ],
+  "requirements": [
+    { "req": "운영 관리", "hash": "#/ops?role=director" },
+    { "req": "음악이론 문제은행", "hash": "#/quiz?role=teacher" },
+    { "req": "학생 성장리포트", "hash": "#/report/s1?role=teacher&month=2026-11" },
+    { "req": "원장님과 선생님이 쓰는", "hash": "#/ops/payments?role=director" },
+    { "req": "세 프로그램은 하나의 앱으로 묶지 않고 프로그램별로 따로 판매하는 구조", "hash": "#/store?role=visitor" },
+    { "req": "구매한 사용자만 이용할 수 있게", "hash": "#/quiz?role=director&academy=a3" },
+    { "req": "구매한 사용자만 이용할 수 있게", "hash": "#/admin/licenses?role=admin" },
+    { "req": "PC·태블릿·모바일에서 쓸 수 있고", "hash": "#/parent/quiz/qs3?role=parent" },
+    { "req": "의뢰인이 운영하는 음악교육 기관에서 직접 사용", "hash": "#/ops/attendance?role=director" },
+    { "req": "전국 음악학원·교습소에 유료로 판매", "hash": "#/admin?role=admin" },
+    { "req": "프로그램별로 판매하는 워드프레스 기반 사이트와 비슷한 판매 방식", "hash": "#/store?role=visitor" }
+  ]
+}
