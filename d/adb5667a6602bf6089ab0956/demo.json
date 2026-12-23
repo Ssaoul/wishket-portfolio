@@ -1,0 +1,38 @@
+{
+  "title": "어린이집 웹앱 베타 사용성 평가 · 운영 보드",
+  "roles": ["평가 담당자", "발주처", "참여자(원장·교사)"],
+  "routes": [
+    { "hash": "#/home?role=pm", "name": "홈 · 시연 가이드 · 요구사항 대응표", "role": "평가 담당자" },
+    { "hash": "#/recruit?role=pm", "name": "참여자 섭외 (구성 할당표 · 후보 목록)", "role": "평가 담당자" },
+    { "hash": "#/recruit/P13?role=pm", "name": "후보 상세 · 적격 판단", "role": "평가 담당자" },
+    { "hash": "#/sessions?role=pm", "name": "평가 일정 (1차 · 2차)", "role": "평가 담당자" },
+    { "hash": "#/session/S203?role=pm", "name": "관찰 기록 (과업 결과 · SUS 설문)", "role": "평가 담당자" },
+    { "hash": "#/session/S201?role=pm", "name": "관찰 기록 — 원장 세션 (원장 과업만)", "role": "평가 담당자" },
+    { "hash": "#/tasks?role=pm", "name": "과업 시나리오 (교사 과업 · 원장 과업)", "role": "평가 담당자" },
+    { "hash": "#/issues?role=pm", "name": "이슈 · 개선 우선순위", "role": "평가 담당자" },
+    { "hash": "#/issue/I03?role=pm", "name": "이슈 상세 편집", "role": "평가 담당자" },
+    { "hash": "#/results?role=pm", "name": "결과 분석 (1차 vs 2차)", "role": "평가 담당자" },
+    { "hash": "#/report?role=pm", "name": "결과보고서 초안", "role": "평가 담당자" },
+    { "hash": "#/client?role=client", "name": "발주처 진행 현황", "role": "발주처" },
+    { "hash": "#/issue/I05?role=client", "name": "발주처 반영 결정", "role": "발주처" },
+    { "hash": "#/p/apply?role=participant", "name": "참여 신청 (모바일)", "role": "참여자(원장·교사)" },
+    { "hash": "#/p/my?role=participant", "name": "내 평가 일정 · 동의서 (모바일)", "role": "참여자(원장·교사)" }
+  ],
+  "scenario": [
+    "참여자 섭외에서 원장·교사 구성표의 부족한 자리를 확인하고 후보 조은정을 '확정'으로 바꾼다",
+    "평가 일정에서 2차 장은비(교사) 세션의 '관찰 기록'을 열면 교사 과업 4개만 나온다. 과업별 결과·시간을 입력하고 '다음 과업'으로 넘기며 '평가 완료로 저장'한다",
+    "결과 분석에서 과업별 성공률 차트(막대 아래 n=응답자 수)와 SUS 차트(68점 기준선)가 방금 기록으로 바뀐 것을 확인한다",
+    "발주처로 보기로 바꿔 진행 현황의 '결정이 필요한 이슈'(아직 결정 없는 신규 건)에 '반영 예정'을 누르면 아래 '결정 현황'으로 옮겨진다",
+    "결과보고서에서 2차 완료 전 '중간 집계' 경고와 잠정 표현, 개선 우선순위 표를 확인하고 인쇄한다"
+  ],
+  "requirements": [
+    { "req": "원장과 교사가 직접 써 보는 사용성 평가", "hash": "#/tasks?role=pm" },
+    { "req": "참여자 섭외", "hash": "#/recruit?role=pm" },
+    { "req": "평가를 두 차례 진행", "hash": "#/sessions?role=pm" },
+    { "req": "최종 결과보고서", "hash": "#/report?role=pm" },
+    { "req": "개선 우선순위", "hash": "#/issues?role=pm" },
+    { "req": "2월 16일까지 납품", "hash": "#/home?role=pm" },
+    { "req": "정부지원사업으로 진행하는 프로젝트", "hash": "#/report?role=pm" },
+    { "req": "출시 전인 어린이집용 웹앱 베타", "hash": "#/results?role=pm" }
+  ]
+}
