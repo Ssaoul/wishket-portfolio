@@ -1,0 +1,38 @@
+{
+  "title": "달빛상담(가칭) — 전화 사주·신점 상담 중개 앱 시안",
+  "roles": ["고객", "상담사", "관리자"],
+  "routes": [
+    { "hash": "#/guide", "name": "시연 안내 · 요구사항 대응표", "role": "" },
+    { "hash": "#/c/home?role=customer", "name": "고객 홈", "role": "고객" },
+    { "hash": "#/c/list?role=customer", "name": "상담사 찾기", "role": "고객" },
+    { "hash": "#/c/counselor/c1?role=customer", "name": "상담사 상세", "role": "고객" },
+    { "hash": "#/c/call/c1?role=customer&go=1&live=1", "name": "전화 상담 · 통화 중(30초 단위 코인 차감)", "role": "고객" },
+    { "hash": "#/c/coin?role=customer", "name": "코인 충전", "role": "고객" },
+    { "hash": "#/a/payments?role=admin", "name": "관리자 결제 내역 · 환불", "role": "관리자" },
+    { "hash": "#/a/settlements?role=admin", "name": "관리자 정산 관리 · 지급", "role": "관리자" },
+    { "hash": "#/a/dashboard?role=admin", "name": "관리자 대시보드", "role": "관리자" },
+    { "hash": "#/a/counselors?role=admin", "name": "관리자 상담사 관리 · 입점 심사", "role": "관리자" },
+    { "hash": "#/p/home?role=counselor", "name": "상담사 오늘 현황", "role": "상담사" },
+    { "hash": "#/p/earn?role=counselor", "name": "상담사 수익·정산", "role": "상담사" },
+    { "hash": "#/c/my?role=customer", "name": "마이페이지 · 상담 내역", "role": "고객" },
+    { "hash": "#/c/call/c1?role=customer", "name": "전화 상담 연결 전 확인", "role": "고객" },
+    { "hash": "#/p/reviews?role=counselor", "name": "상담사 후기 관리", "role": "상담사" },
+    { "hash": "#/p/profile?role=counselor", "name": "상담사 프로필·요금", "role": "상담사" }
+  ],
+  "scenario": [
+    "고객으로 보기 › 코인 충전에서 30,000원 패키지(31,500코인)를 선택해 결제 → 잔액 증가 확인",
+    "상담사 찾기에서 '상담 가능만'을 켜고 은결 상담사 상세로 이동",
+    "전화 상담하기 → 연결하기 → 30초 단위 코인 차감 확인 후 통화 종료",
+    "별점·후기 등록 → 상담사로 보기에서 최근 상담·후기·수익 반영 확인, 답글 작성",
+    "관리자로 보기에서 7일 결제액 증가 확인, 입점 대기 상담사 승인 → 고객 목록에 노출",
+    "관리자 결제 내역에서 환불 처리, 정산 관리에서 지급 완료 처리"
+  ],
+  "requirements": [
+    { "req": "고객이 사주·신점 상담사를 골라", "hash": "#/c/list?role=customer" },
+    { "req": "전화로 상담받는 중개 플랫폼", "hash": "#/c/call/c1?role=customer&go=1&live=1" },
+    { "req": "고객이 코인을 충전하고", "hash": "#/c/coin?role=customer" },
+    { "req": "상담사를 선택해 전화 상담을 이용", "hash": "#/c/counselor/c1?role=customer" },
+    { "req": "상담사와 일반 고객을 연결하는 전화 사주·신점 상담 중개 서비스", "hash": "#/a/counselors?role=admin" },
+    { "req": "안드로이드·iOS … 두 스토어에 출시", "hash": "#/c/home?role=customer" }
+  ]
+}

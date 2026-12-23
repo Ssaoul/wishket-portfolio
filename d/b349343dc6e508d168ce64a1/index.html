@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>달빛상담 (가칭) · 전화 사주·신점 상담 앱 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#/guide" aria-label="시연 안내로 이동">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1f2547"/><path d="M16.5 6.5a7 7 0 1 0 3 11.6 6 6 0 0 1-3-11.6z" fill="#e2c07e"/><circle cx="7.5" cy="8" r="1" fill="#e2c07e"/></svg>
+        <span>달빛상담<small>(가칭)</small></span>
+      </a>
+      <span class="notice">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <button class="btn btn-ghost btn-sm" data-act="reset" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        데모 초기화
+      </button>
+    </div>
+    <nav class="roles" aria-label="역할 전환">
+      <a href="#/guide" data-role="guide">시연 안내</a>
+      <a href="#/c/home?role=customer" data-role="c">고객<span class="role-full">으로 보기</span></a>
+      <a href="#/p/home?role=counselor" data-role="p">상담사<span class="role-full">로 보기</span></a>
+      <a href="#/a/dashboard?role=admin" data-role="a">관리자<span class="role-full">로 보기</span></a>
+    </nav>
+  </header>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
