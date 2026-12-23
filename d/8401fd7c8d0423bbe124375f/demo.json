@@ -1,0 +1,40 @@
+{
+  "title": "폼지기 AI — 개인정보를 지키는 AI 설문 폼 서비스 (제안용 시안)",
+  "roles": ["관리자", "참여자"],
+  "routes": [
+    { "hash": "#/welcome", "name": "첫 화면 · 서비스 소개 · 관리자/참여자 역할 선택", "role": "공통" },
+    { "hash": "#/?role=admin", "name": "관리자 홈 · 시연 가이드 · 요구사항 대응표", "role": "관리자" },
+    { "hash": "#/admin/new?role=admin", "name": "AI로 새 설문 만들기 (한 문장 입력)", "role": "관리자" },
+    { "hash": "#/admin/forms?role=admin", "name": "설문 목록 (상태·응답·삭제일)", "role": "관리자" },
+    { "hash": "#/admin/forms/f6/edit?role=admin", "name": "설문 편집 · 동의서 · 기간·삭제일 · 게시 전 확인", "role": "관리자" },
+    { "hash": "#/admin/forms/f1/results?role=admin", "name": "응답 결과 요약 (차트)", "role": "관리자" },
+    { "hash": "#/admin/forms/f3/results?role=admin&tab=list", "name": "개별 응답 (개인정보 가림)", "role": "관리자" },
+    { "hash": "#/admin/privacy?role=admin", "name": "개인정보·삭제 관리 (삭제 일정·기록·시간 이동)", "role": "관리자" },
+    { "hash": "#/p?role=participant", "name": "참여자 홈 · 참여 흐름 · 이 기기에서 낸 답변 (휴대폰 폭 우선)", "role": "참여자" },
+    { "hash": "#/p/form/f3?role=participant&step=intro", "name": "참여자 ① 안내 — 공유 링크로 들어온 설문 시작 화면 (휴대폰 폭 우선)", "role": "참여자" },
+    { "hash": "#/p/form/f3?role=participant&step=consent&agree=1", "name": "참여자 ② 동의 — 개인정보 수집·이용 동의 (휴대폰 폭 우선)", "role": "참여자" },
+    { "hash": "#/p/form/f1?role=participant&step=answer", "name": "참여자 ③ 응답 — 객관식·척도·서술형 입력 (휴대폰 폭 우선)", "role": "참여자" },
+    { "hash": "#/p/form/f8?role=participant&step=answer&demo=ai", "name": "참여자 ③ 응답 중 AI 도우미 — 문장 다듬기 · 전화번호 가리기 (휴대폰 폭 우선)", "role": "참여자" },
+    { "hash": "#/p/form/f3?role=participant&step=done", "name": "참여자 ④ 완료 — 응답 번호 · 삭제 예정일 안내 (휴대폰 폭 우선)", "role": "참여자" }
+  ],
+  "scenario": [
+    "첫 화면에서 ‘관리자로 보기’를 고른다 (공유 링크로 들어온 참여자는 이 화면 없이 설문 시작 화면으로 바로 간다).",
+    "‘AI로 새 설문’에서 예시 문장을 누르고 [AI 초안 만들기]를 누른다 — 질문·동의서·응답 기간·삭제일이 채워진 초안이 저장된다.",
+    "편집 화면에서 질문을 고치거나 [AI에게 질문 추천받기]로 추가하고, ‘게시 전 확인’이 모두 초록이면 [게시하기] → 공유 링크가 뜬다.",
+    "[참여자로 열어 보기] → 안내 → 동의 → 응답 → 완료. 긴 답에서 [AI 도우미]로 문장을 다듬고, 전화번호를 적으면 가리기 안내가 뜬다. 제출하면 삭제 예정일이 안내된다.",
+    "완료 화면 아래 ‘시연용’ 표시가 붙은 [관리자 화면에서 결과 확인] (또는 상단 ‘관리자로 보기’) → 방금 낸 답변이 전체 응답 수와 차트에 반영된 것을 확인한다.",
+    "‘개인정보·삭제 관리’에서 [다음 삭제일로 이동] → 삭제일이 된 설문의 응답이 자동 삭제되고 삭제 기록이 추가된다."
+  ],
+  "requirements": [
+    { "req": "관리자가 한 문장을 쓰면", "hash": "#/admin/new?role=admin" },
+    { "req": "AI가 질문·동의서·응답 기간·삭제일 초안을 만들어", "hash": "#/admin/forms/f6/edit?role=admin" },
+    { "req": "게시할 수 있고", "hash": "#/admin/forms/f6/edit?role=admin" },
+    { "req": "공유 링크로 들어와 답하는 참여자", "hash": "#/p/form/f3?role=participant&step=consent&agree=1" },
+    { "req": "AI가 설문 폼을 만들고 답변 입력까지 돕는", "hash": "#/p/form/f8?role=participant&step=answer&demo=ai" },
+    { "req": "폼을 만들고 응답을 보는 관리자", "hash": "#/admin/forms/f1/results?role=admin" },
+    { "req": "참여자의 답변이 저장된 뒤 정한 날에 자동 삭제되면 완료", "hash": "#/admin/privacy?role=admin" },
+    { "req": "참여자의 답변이 저장된 뒤 (참여자에게 삭제 예정일 안내)", "hash": "#/p/form/f3?role=participant&step=done" },
+    { "req": "개인정보를 보호하면서", "hash": "#/admin/forms/f3/results?role=admin&tab=list" },
+    { "req": "사용 환경: 웹과 앱 (화면 시안은 웹 기준)", "hash": "#/p?role=participant" }
+  ]
+}
