@@ -1,0 +1,43 @@
+{
+  "title": "링크서랍 — 링크 저장·관리 앱 제안 시안",
+  "roles": ["사용자", "운영자"],
+  "routes": [
+    { "hash": "#/", "name": "개요 · 시연 가이드 · 요구사항 대응표", "role": "개요" },
+    { "hash": "#/app/links?role=user&device=phone", "name": "내 링크 (검색·필터·정렬)", "role": "사용자" },
+    { "hash": "#/app/share?role=user", "name": "다른 앱에서 공유해 저장 (시뮬레이션)", "role": "사용자" },
+    { "hash": "#/app/add?role=user", "name": "링크 붙여넣어 저장", "role": "사용자" },
+    { "hash": "#/app/link/l1?role=user", "name": "링크 상세 · 원본 앱에서 열기", "role": "사용자" },
+    { "hash": "#/app/collections?role=user", "name": "컬렉션 · 태그 분류", "role": "사용자" },
+    { "hash": "#/admin/qa?role=admin", "name": "실기기 검수표", "role": "운영자" },
+    { "hash": "#/admin/release?role=admin", "name": "두 스토어 출시 체크리스트", "role": "운영자" },
+    { "hash": "#/app/premium?role=user", "name": "구독 결제", "role": "사용자" },
+    { "hash": "#/app/devices?role=user&preview=premium", "name": "기기 연동 (프리미엄 상태 미리보기)", "role": "사용자" },
+    { "hash": "#/app/links?role=user&device=fold", "name": "폴더블 펼침 화면", "role": "사용자" },
+    { "hash": "#/app/links?role=user&device=tablet", "name": "태블릿 화면", "role": "사용자" },
+    { "hash": "#/admin/dashboard?role=admin", "name": "운영 현황", "role": "운영자" },
+    { "hash": "#/app/settings?role=user&device=phone&lang=ko", "name": "설정 (언어 10개 · 자료 보관 위치)", "role": "사용자" },
+    { "hash": "#/admin/subs?role=admin", "name": "구독 관리 (영수증 확인)", "role": "운영자" },
+    { "hash": "#/app/settings?role=user&device=phone&lang=ja", "name": "설정 › 언어를 일본어로 바꾼 화면 (메뉴·가격이 함께 바뀜)", "role": "사용자" }
+  ],
+  "scenario": [
+    "사용자로 보기 › 다른 앱에서 공유: 영상 앱 화면의 [공유] → [링크서랍] → 컬렉션 고르고 저장",
+    "내 링크: 방금 저장한 링크가 맨 위에 보임. 필터 칩(즐겨찾기·안 본 링크·앱별)과 검색으로 다시 찾기",
+    "링크의 [열기]: 원본 앱으로 이동(시뮬레이션). 설정에서 앱 설치를 끄면 브라우저로 대체 열기",
+    "설정 › 언어에서 日本語 선택: 하단 메뉴 이름과 구독 가격(¥)이 함께 바뀜 (10개국). 같은 화면에서 내 자료 보관 위치(기기 안) 확인",
+    "구독: 연간 플랜 결제 → 영수증 확인 → 프리미엄 활성화 → 운영자로 보기 › 구독 관리 맨 위에 방금 한 구독이 나타남"
+  ],
+  "requirements": [
+    { "req": "여러 앱과 웹에 흩어져 있는 콘텐츠의 링크를 한곳에 저장하고", "hash": "#/app/share?role=user" },
+    { "req": "(링크를) 한곳에 저장", "hash": "#/app/add?role=user" },
+    { "req": "분류해", "hash": "#/app/collections?role=user" },
+    { "req": "한 번 눌러 원본 앱에서 다시 여는", "hash": "#/app/link/l1?role=user" },
+    { "req": "링크를 모아 두고 다시 찾아보는 일반 사용자", "hash": "#/app/links?role=user" },
+    { "req": "구독 결제", "hash": "#/app/premium?role=user" },
+    { "req": "10개국", "hash": "#/app/settings?role=user&lang=ja" },
+    { "req": "iOS·Android 스마트폰, 태블릿, 폴더블", "hash": "#/app/links?role=user&device=tablet" },
+    { "req": "자료는 기기 안에 저장하고", "hash": "#/app/settings?role=user" },
+    { "req": "서버는 구독 확인과 기기 연동에만 사용", "hash": "#/app/devices?role=user&preview=premium" },
+    { "req": "iOS와 Android 실기기에서 검수 기준대로 작동하고", "hash": "#/admin/qa?role=admin" },
+    { "req": "두 스토어에 정식 출시되면 완료", "hash": "#/admin/release?role=admin" }
+  ]
+}

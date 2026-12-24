@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>링크서랍 — 링크 저장·관리 앱 제안 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M10 14.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>링크서랍</span>
+      </a>
+      <span class="disclaimer">제안용 시안 · 모든 데이터는 가상입니다</span>
+      <nav class="roles" id="roleTabs" aria-label="역할 전환">
+        <a href="#/" data-role="overview">개요</a>
+        <a href="#/app/links?role=user" data-role="user">사용자로 보기</a>
+        <a href="#/admin/dashboard?role=admin" data-role="admin">운영자로 보기</a>
+      </nav>
+      <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">데모 초기화</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <div id="sheetRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
